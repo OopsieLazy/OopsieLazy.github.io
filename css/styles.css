@@ -919,9 +919,20 @@ hr {
     gap: 0;
   }
 
+  /* The underline needs room between the words (owner, 2026-11-29: it sat almost on the word
+     below). The golden ratio splits the space under each word: from the baseline to the next
+     word's capitals is one line (1lh) minus a capital's height (1cap). The underline takes the
+     smaller part and the gap under it φ times more (1 : 1.618), so the line clearly belongs
+     to the word above it. At 11.6px: line 17.4px, underline 3.4px down, then 5.5px clear.
+     The 0.25em line is the fallback for a browser without the lh and cap units */
   .theme-switch .theme-choice {
     padding-block: 0;
-    line-height: 1.3;
+    line-height: 1.5;
+  }
+
+  .theme-switch .theme-choice[aria-pressed="true"] {
+    text-underline-offset: 0.25em;
+    text-underline-offset: calc((1lh - 1cap) / (1 + var(--golden)));
   }
 }
 
