@@ -1,0 +1,75 @@
+# L4a automatic checks (D47): links, data, accessibility and Lighthouse scores on every PR.
+# They run on GitHub's computers, so nothing is installed on yours and the site keeps no build step.
+# A red ✗ on a PR: click "Details" beside the failed check, open the red step, read its last lines.
+# Every tool's version is pinned, like vnu-jar in validate-html.yml, so results never change by surprise.
+name: Site checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Least privilege: the jobs only read the code
+permissions:
+  contents: read
+
+jobs:
+  # 1. Every local link and picture path, plus the JSON data the pages build themselves from
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Check the data files (paths, ids, valid JSON)
+        run: python3 tools/check-data.py
+
+      # --offline: only links inside this site (pages, CSS, pictures, PDFs). Outside sites are
+      # left out on purpose: MakerWorld shows a bot check to robots, so a PR would turn red at
+      # random for something you didn't change. Check the few outside links by hand (README).
+      # --root-dir: lets lychee follow 404.html's root-absolute paths (/css/styles.css).
+      # Only the pages at the top level: tools/ holds helper pages that never go online
+      - name: Check links and image paths (lychee)
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: --offline --no-progress --root-dir ${{ github.workspace }} './*.html'
+          fail: true
+
+  # 2. Accessibility (pa11y-ci, axe rules) and Lighthouse scores, on the site as a browser sees it
+  pages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node (pa11y-ci 5 needs Node 22 or newer)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # The same local server as README "Run it locally", started in the background (&).
+      # The loop waits until it answers, so the tests never start on a server that isn't up yet
+      - name: Serve the site
+        run: |
+          python3 -m http.server 8000 > /dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -s -o /dev/null http://localhost:8000/ && break; sleep 1; done
+
+      - name: Accessibility (pa11y-ci)
+        run: npx --yes pa11y-ci@5.0.0 --config .github/pa11yci.json
+
+      # The minimum scores live in .github/lighthouserc.json (JSON can't hold comments, so here):
+      #   accessibility 95 and best practices 90 FAIL the check: they only move when the code does.
+      #   performance 80 and SEO 90 only WARN: GitHub's machines vary in speed from run to run,
+      #   and SEO loses points for noindex until launch. After L3, make SEO "error" too
+      - name: Lighthouse scores (Lighthouse CI)
+        run: npx --yes @lhci/cli@0.16.1 autorun --config=.github/lighthouserc.json
+
+      # The full Lighthouse reports, to open when a score drops: the check's Summary page,
+      # "Artifacts", lighthouse-reports. Kept for 14 days. if: always() = also when a step failed
+      - name: Keep the Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          retention-days: 14
