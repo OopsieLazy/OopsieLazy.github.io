@@ -15,11 +15,11 @@ For each render it:
   4. never enlarges: a small render gets a smaller square instead of a blurry big one, and never
      reaches past an edge of the render where a shadow runs off it (the shadow would end in a hard
      line there): the part fills a little more than 80% instead
-  5. writes a 512 px copy next to it (<name>-small.png) for the carousel and the project list.
+  5. writes a 512 px copy next to it (<name>-small.png) for the carousel, the project list, Home's tiles and the gallery buttons.
      A 1600 px picture shrunk to a 200 px sheet while it spins looks jagged ("pixelly") on thin
      parts like the funnel's spout; a copy already near the size it's shown at stays smooth
 
-The render is overwritten (git keeps the old one). It prints the two lines for data/projects.json,
+The render is overwritten (git keeps the old one). It prints the lines for data/projects.json (the cover, and a gallery picture),
 and a WARNING when the render needs redoing in Fusion: the part runs off the picture's edge, or it's
 so small in the frame that the square comes out under 1600 px (zoom in before capturing).
 Running it again on a render it already centred is safe: it just re-centres at the current FILL.
@@ -125,7 +125,9 @@ def centre(path):
     small_path = path.with_name(path.stem + "-small" + path.suffix)
     small.save(small_path, optimize=True)
     print(f"  centred  {path.as_posix()}  ({side} x {side}, background {bg})")
-    print(f'    "image": "{path.as_posix()}",  "thumb": "{small_path.as_posix()}",')
+    print(f'    cover:   "image": "{path.as_posix()}",  "thumb": "{small_path.as_posix()}",')
+    # Every picture in "images" names its small copy too: the gallery's 64px buttons show it (1.75)
+    print(f'    gallery: {{"src": "{path.as_posix()}", "thumb": "{small_path.as_posix()}", "alt": "...", "kind": "cad", "caption": "..."}}')
 
 
 def main():

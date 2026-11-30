@@ -27,6 +27,10 @@ function buildPiece(piece) {
     const image = make("img", "");
     Object.assign(image, { src: piece.src, alt: piece.alt || "", loading: "lazy", decoding: "async" });
     if (piece.w && piece.h) { image.width = piece.w; image.height = piece.h; }  // reserves the space: no jumping
+    // The copies from tools/art.py (datacript.js setSrcset). `sizes` = a photo's width in the grid
+    // (artyles.css THE GRID): one column under 37.5rem, two under 56rem, three up to the page's 86rem.
+    // The lightbox below still opens the full photo (frame.href)
+    setSrcset(image, piece, "(max-width: 599px) 100vw, (max-width: 895px) 50vw, (max-width: 1375px) 34vw, 450px");
     image.draggable = false;              // we do our own dragging; the browser's image drag would fight it
 
     const frame = make("a", "frame", image);
@@ -310,6 +314,9 @@ async function initArt() {
     } catch (error) {
         console.error(`Art not built: check ${ART_URL} for a typo, and serve the site with "python -m http.server".`, error);
         status.textContent = "The pieces couldn't load. Please try again later.";
+        // The empty first wall holds a screen of space while it waits (artyles.css): hide its room,
+        // or that blank screen would stay
+        document.querySelector("#wall-journals")?.closest(".art-room")?.setAttribute("hidden", "");
         return;
     }
 

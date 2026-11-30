@@ -145,7 +145,9 @@ function buildGallery(project) {
         });
         const thumbs = make("ul", "cad-thumbs");
         pictures.forEach((picture, i) => {
-            const thumb = makeImage(picture.src);   // alt="" here: the button's name says what it shows
+            // The 512px copy (its "thumb" in projects.json, written by tools/render.py): the button is
+            // 64px, so the 1600px render would be 25 times the pixels. alt="": the button's name says what it shows
+            const thumb = makeImage(picture.thumb || picture.src);
             thumb.loading = "lazy";
             const button = make("button", "cad-thumb", thumb);
             button.type = "button";

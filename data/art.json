@@ -9,7 +9,8 @@
     "title": "Looking Up",
     "detail": "female hairy woodpecker",
     "year": 2026,
-    "alt": "A black-and-white woodpecker clinging to a tree trunk on the right, head tilted up, framed by dark branches and soft green leaves."
+    "alt": "A black-and-white woodpecker clinging to a tree trunk on the right, head tilted up, framed by dark branches and soft green leaves.",
+    "widths": [400, 600, 800, 1200]
   },
   {
     "id": "hairy-woodpecker-among-the-berries-2026",
@@ -21,7 +22,8 @@
     "title": "Among the Berries",
     "detail": "female hairy woodpecker",
     "year": 2026,
-    "alt": "The same woodpecker seen from behind on a branch, head turned to the left, among twigs hung with small dark berries against a pale sky."
+    "alt": "The same woodpecker seen from behind on a branch, head turned to the left, among twigs hung with small dark berries against a pale sky.",
+    "widths": [400, 600, 800, 1200]
   },
   {
     "id": "hairy-woodpecker-last-light-2026",
@@ -33,7 +35,8 @@
     "title": "Last Light",
     "detail": "female hairy woodpecker",
     "year": 2026,
-    "alt": "A woodpecker on a dark, leaning trunk in dim evening light, almost lost among bare crossing branches."
+    "alt": "A woodpecker on a dark, leaning trunk in dim evening light, almost lost among bare crossing branches.",
+    "widths": [400, 600, 800, 1200]
   },
   {
     "id": "hairy-woodpecker-in-the-thicket-2026",
@@ -45,7 +48,8 @@
     "title": "In the Thicket",
     "detail": "female hairy woodpecker",
     "year": 2026,
-    "alt": "A black-and-white woodpecker in profile on a slim trunk, looking up and to the left, with dark branches, hanging berries and soft leaves crowding the frame against a pale sky."
+    "alt": "A black-and-white woodpecker in profile on a slim trunk, looking up and to the left, with dark branches, hanging berries and soft leaves crowding the frame against a pale sky.",
+    "widths": [400, 600, 800, 1200, 1600]
   },
   {
     "id": "rose-2024",
@@ -56,7 +60,8 @@
     "title": "Rose",
     "detail": "acrylic, photographed on iPhone 14 Pro",
     "year": 2024,
-    "alt": "A loose acrylic painting of a single pink-red rose with one leaf on a dark stem, against a swirling teal and deep blue sky with lilac clouds, a green hill at the bottom right."
+    "alt": "A loose acrylic painting of a single pink-red rose with one leaf on a dark stem, against a swirling teal and deep blue sky with lilac clouds, a green hill at the bottom right.",
+    "widths": [400, 600, 800, 1200, 1600]
   },
   {
     "id": "streetlight-in-fog-2026",
@@ -68,7 +73,8 @@
     "title": "Streetlight in fog",
     "detail": "iPhone Air, f/1.6, 1/20 s, ISO 400",
     "year": 2026,
-    "alt": "A streetlight glowing through thick night fog with a soft rainbow ring around it, a line of smaller lights fading away below it and the dark shape of a tree on the right."
+    "alt": "A streetlight glowing through thick night fog with a soft rainbow ring around it, a line of smaller lights fading away below it and the dark shape of a tree on the right.",
+    "widths": [400, 600, 800, 1200]
   },
   {
     "id": "figure-in-ink-2025",
@@ -79,7 +85,8 @@
     "title": "Figure in ink",
     "detail": "ink drawing, photographed on iPhone 15 Pro",
     "year": 2025,
-    "alt": "A loose black ink drawing of a figure lying on its side with closed eyes and wild, flowing hair, one arm reaching across the page, drawn in quick hatched strokes on cream paper."
+    "alt": "A loose black ink drawing of a figure lying on its side with closed eyes and wild, flowing hair, one arm reaching across the page, drawn in quick hatched strokes on cream paper.",
+    "widths": [400, 600, 800, 1200]
   },
   {
     "id": "jasmine-tea-2025",
@@ -91,7 +98,8 @@
     "title": "Jasmine tea",
     "detail": "iPhone 15 Pro, f/2.2, 1/99 s, ISO 160",
     "year": 2025,
-    "alt": "Looking down into a white bowl of steeped green tea leaves with a few white jasmine buds and small bubbles, a shaft of sunlight across the leaves."
+    "alt": "Looking down into a white bowl of steeped green tea leaves with a few white jasmine buds and small bubbles, a shaft of sunlight across the leaves.",
+    "widths": [400, 600, 800, 1200, 1600]
   },
   {
     "id": "red-wings-2025",
@@ -103,7 +111,8 @@
     "title": "Torn Halo",
     "detail": "snow sculpture by the Hôtel de Glace sculptors, Québec; iPhone 15 Pro, f/1.78, 1/105 s, ISO 200",
     "year": 2025,
-    "alt": "A carved snow relief of a young winged figure with curly hair looking upward, arms spread along huge feathered wings, all lit deep red."
+    "alt": "A carved snow relief of a young winged figure with curly hair looking upward, arms spread along huge feathered wings, all lit deep red.",
+    "widths": [400, 600, 800, 1200, 1600]
   },
   {
     "id": "candlelight-2023",
@@ -115,7 +124,8 @@
     "title": "Candlelight",
     "detail": "Ottawa; iPhone 13, f/1.6, 1/58 s, ISO 125",
     "year": 2023,
-    "alt": "Hundreds of flameless pillar candles glowing amber on a dark floor, a few more hanging in the dark above"
+    "alt": "Hundreds of flameless pillar candles glowing amber on a dark floor, a few more hanging in the dark above",
+    "widths": [400, 600, 800, 1200]
   },
   {
     "id": "daylily-2025",
@@ -127,7 +137,8 @@
     "title": "Daylily",
     "detail": "iPhone 15 Pro, f/1.8, 1/1427 s, ISO 64",
     "year": 2025,
-    "alt": "Two orange daylily blooms with yellow throats in sunlight against dark green leaves"
+    "alt": "Two orange daylily blooms with yellow throats in sunlight against dark green leaves",
+    "widths": [400, 600, 800, 1200]
   },
   {
     "id": "gaura-and-bumblebee-2025",
@@ -139,7 +150,8 @@
     "title": "Gaura and bumblebee",
     "detail": "Munich; iPhone 15 Pro, f/1.8, 1/952 s, ISO 80",
     "year": 2025,
-    "alt": "A bumblebee on pink gaura flowers in a street planter, an office building and a blue van blurred behind"
+    "alt": "A bumblebee on pink gaura flowers in a street planter, an office building and a blue van blurred behind",
+    "widths": [400, 600, 800, 1200]
   },
   {
     "id": "leaf-miner-2025",
@@ -151,7 +163,8 @@
     "title": "Leaf miner",
     "detail": "iPhone 15 Pro, f/1.8, 1/470 s, ISO 64",
     "year": 2025,
-    "alt": "A green leaf traced with pale winding tunnels left by a leaf-mining larva, a dark dead patch near its edge"
+    "alt": "A green leaf traced with pale winding tunnels left by a leaf-mining larva, a dark dead patch near its edge",
+    "widths": [400, 600, 800, 1200]
   },
   {
     "id": "passetto-di-borgo-2025",
@@ -163,7 +176,8 @@
     "title": "Passetto di Borgo",
     "detail": "Rome; iPhone 15 Pro, f/1.8, 1/5814 s, ISO 80",
     "year": 2025,
-    "alt": "A crenellated stone wall over a row of brick arches, running diagonally against a clear blue sky, a carved papal coat of arms set into it"
+    "alt": "A crenellated stone wall over a row of brick arches, running diagonally against a clear blue sky, a carved papal coat of arms set into it",
+    "widths": [400, 600, 800, 1200, 1600]
   },
   {
     "id": "safety-first-2024",
@@ -175,7 +189,8 @@
     "title": "Safety first",
     "detail": "St. John's harbour; iPhone 13 Pro, f/2.8, 1/60 s, ISO 800",
     "year": 2024,
-    "alt": "The yellow bridge of a ship at dusk, amber lights glowing on its roof and SAFETY FIRST NO SMOKING painted in red, a black iron fence in front"
+    "alt": "The yellow bridge of a ship at dusk, amber lights glowing on its roof and SAFETY FIRST NO SMOKING painted in red, a black iron fence in front",
+    "widths": [400, 600, 800, 1200, 1600]
   },
   {
     "id": "snow-eye-2025",
@@ -187,7 +202,8 @@
     "title": "Eye of gears",
     "detail": "snow sculpture by the Hôtel de Glace sculptors, Québec; iPhone 15 Pro, f/1.8, 1/118 s, ISO 80",
     "year": 2025,
-    "alt": "A snow sculpture of an eye in violet light, its iris a blue-lit gear around a spiral of blades and a dark pupil"
+    "alt": "A snow sculpture of an eye in violet light, its iris a blue-lit gear around a spiral of blades and a dark pupil",
+    "widths": [400, 600, 800, 1200, 1600]
   },
   {
     "id": "snow-hand-2025",
@@ -199,7 +215,8 @@
     "title": "Reaching hand",
     "detail": "snow sculpture by the Hôtel de Glace sculptors, Québec; iPhone 15 Pro, f/1.8, 1/118 s, ISO 125",
     "year": 2025,
-    "alt": "A snow sculpture of a reaching hand in relief, lit violet with pink at its edges"
+    "alt": "A snow sculpture of a reaching hand in relief, lit violet with pink at its edges",
+    "widths": [400, 600, 800, 1200, 1600]
   },
   {
     "id": "st-peters-colonnade-2025",
@@ -211,7 +228,8 @@
     "title": "St. Peter's colonnade",
     "detail": "Vatican City; iPhone 15 Pro, f/1.8, 1/4310 s, ISO 80",
     "year": 2025,
-    "alt": "The curved colonnade of St. Peter's Square, rows of tall stone columns with statues of saints along the roofline against a blue sky"
+    "alt": "The curved colonnade of St. Peter's Square, rows of tall stone columns with statues of saints along the roofline against a blue sky",
+    "widths": [400, 600, 800, 1200, 1600]
   },
   {
     "id": "tour-saint-jacques-2025",
@@ -223,7 +241,8 @@
     "title": "Tour Saint-Jacques",
     "detail": "Paris; iPhone 15 Pro, f/1.8, 1/5348 s, ISO 80",
     "year": 2025,
-    "alt": "The carved Gothic bell tower of Tour Saint-Jacques under heavy grey cloud, framed by treetops and willow branches"
+    "alt": "The carved Gothic bell tower of Tour Saint-Jacques under heavy grey cloud, framed by treetops and willow branches",
+    "widths": [400, 600, 800, 1200]
   },
   {
     "id": "a-fine-bottle-2026",
@@ -234,7 +253,8 @@
     "title": "A Fine Bottle Indeed",
     "detail": "pencil, sketchbook page",
     "year": 2026,
-    "alt": "A pencil drawing of a sports-drink bottle seen from the cap down, its logo shaded in block letters, handwritten musings about its price down the left side and small squares of texture practice (bubbles, scales, cross-hatching) along the right."
+    "alt": "A pencil drawing of a sports-drink bottle seen from the cap down, its logo shaded in block letters, handwritten musings about its price down the left side and small squares of texture practice (bubbles, scales, cross-hatching) along the right.",
+    "widths": [400, 600, 800]
   },
   {
     "id": "green-flames-2025",
@@ -246,7 +266,8 @@
     "detail": "drag car at a car show",
     "year": 2025,
     "alt": "A glossy green drag car painted with yellow and orange flames edged in purple, its supercharger and three carbon-fibre intake scoops rising out of the hood, in front of black curtains.",
-    "area": "Machines"
+    "area": "Machines",
+    "widths": [400, 600, 800, 1200]
   },
   {
     "id": "iron-giant-2026",
@@ -257,7 +278,8 @@
     "title": "You Are What You Choose to Be",
     "detail": "pencil, fan drawing after The Iron Giant (1999)",
     "year": 2026,
-    "alt": "A pencil drawing of the Iron Giant's round robot head seen from the front, wide eyes and a fin down the middle, stars scattered to the right, with \"You are what you choose to be\" written around it."
+    "alt": "A pencil drawing of the Iron Giant's round robot head seen from the front, wide eyes and a fin down the middle, stars scattered to the right, with \"You are what you choose to be\" written around it.",
+    "widths": [400, 600, 800]
   },
   {
     "id": "roses-2026",
@@ -268,7 +290,8 @@
     "title": "Texture, Shading and Confidence",
     "detail": "pencil, sketchbook page (light evened out)",
     "year": 2026,
-    "alt": "A sketchbook page of pencil flowers: an outlined rosebud on a stem, two shaded open roses and four forget-me-nots, with \"Texture, shading & confidence\" written in the top corner."
+    "alt": "A sketchbook page of pencil flowers: an outlined rosebud on a stem, two shaded open roses and four forget-me-nots, with \"Texture, shading & confidence\" written in the top corner.",
+    "widths": [400, 600, 800]
   },
   {
     "id": "out-on-the-bike",
@@ -280,6 +303,655 @@
     "detail": "dual-sport motorcycle",
     "year": null,
     "alt": "Zach, face hidden by a cap and hood, sitting on a white and blue dual-sport motorcycle on a gravel drive, trees and a shed behind.",
-    "area": "Machines"
+    "area": "Machines",
+    "widths": [400, 600, 800]
+  },
+  {
+    "id": "journal-moon-mistakes-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-moon-mistakes-2025.jpg",
+    "w": 2000,
+    "h": 1550,
+    "widths": [400, 600, 800, 1200, 1600],
+    "title": "Moon Mistakes",
+    "detail": "red pencil and ink, sketchbook spread",
+    "year": 2025,
+    "alt": "A sketchbook spread. On the left, the moon's phases drawn as red-shaded circles, labelled, with \"Tonight we steal the moon\"; on the right, handwritten notes titled Moon Mistakes with small ink diagrams of eclipses, crescents and the sun."
+  },
+  {
+    "id": "journal-moon-cycles-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-moon-cycles-2025.jpg",
+    "w": 1161,
+    "h": 2000,
+    "widths": [400, 600, 800],
+    "title": "Moon Cycles",
+    "detail": "red pencil, sketchbook page",
+    "year": 2025,
+    "alt": "The moon's phases drawn as red-shaded circles around a small full and new moon, each labelled, with \"Tonight we steal the moon\" in the corner."
+  },
+  {
+    "id": "journal-shapes-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-shapes-2026.jpg",
+    "w": 1159,
+    "h": 2000,
+    "widths": [400, 600, 800],
+    "title": "Shapes",
+    "detail": "ink, sketchbook page",
+    "year": 2026,
+    "alt": "Ink shape practice: triangles and boxes in perspective, crystals and a column, with notes such as \"Place points and align\" and \"Man I still don't know how to hatch\"."
+  },
+  {
+    "id": "journal-lamp-study-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-lamp-study-2026.jpg",
+    "w": 1223,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Lamp Study",
+    "detail": "ink and yellow highlighter, sketchbook page",
+    "year": 2026,
+    "alt": "A sketchbook page titled Lamp Study: a dozen ink lamps, pendants, a chandelier, a desk lamp and floor lamps, each throwing a pool of yellow highlighter light, with \"I love lamp!\" in a corner."
+  },
+  {
+    "id": "journal-crystal-figures-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-crystal-figures-2026.jpg",
+    "w": 1086,
+    "h": 2000,
+    "widths": [400, 600, 800],
+    "title": "Crystal Figures",
+    "detail": "ink, sketchbook page",
+    "year": 2026,
+    "alt": "Ink crystals: a large cluster, a tall prism, a crossed-out triangle marked \"No not him\", and a figure built from crystal shards."
+  },
+  {
+    "id": "journal-mountains-and-lighthouse-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-mountains-and-lighthouse-2026.jpg",
+    "w": 1193,
+    "h": 2000,
+    "widths": [400, 600, 800],
+    "title": "Mountains and Lighthouse",
+    "detail": "ink, sketchbook page",
+    "year": 2026,
+    "alt": "Hatched ink rocks and mountains, one with a small house on it, a striped lighthouse and a tall crystal."
+  },
+  {
+    "id": "journal-skulls-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-skulls-2026.jpg",
+    "w": 2000,
+    "h": 1276,
+    "widths": [400, 600, 800, 1200, 1600],
+    "title": "Skulls",
+    "detail": "ink, sketchbook page",
+    "year": 2026,
+    "alt": "Three hatched ink skulls beside a wrapped handle, a crystal and a shell, with small notes."
+  },
+  {
+    "id": "journal-objects-and-sphere-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-objects-and-sphere-2026.jpg",
+    "w": 2000,
+    "h": 1330,
+    "widths": [400, 600, 800, 1200, 1600],
+    "title": "Objects and Sphere",
+    "detail": "ink, sketchbook page",
+    "year": 2026,
+    "alt": "Ink objects in rows: a large cross-hatched sphere, candles, a hammer, logs, cones and small stones."
+  },
+  {
+    "id": "journal-arch-window-objects-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-arch-window-objects-2026.jpg",
+    "w": 2000,
+    "h": 1286,
+    "widths": [400, 600, 800, 1200, 1600],
+    "title": "Arch Window and Objects",
+    "detail": "ink, sketchbook page",
+    "year": 2026,
+    "alt": "A page of ink objects: candles in an arched window, a long rifle in a frame, a grandfather clock, a radio, a mug and books."
+  },
+  {
+    "id": "journal-rocks-rock-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-rocks-rock-2026.jpg",
+    "w": 2000,
+    "h": 1290,
+    "widths": [400, 600, 800, 1200, 1600],
+    "title": "Rocks Rock!",
+    "detail": "ink, sketchbook page",
+    "year": 2026,
+    "alt": "A sketchbook page of hatched ink crystals: long pointed prisms, a large faceted stone and small clusters, with \"Rocks Rock!\" written down the right side."
+  },
+  {
+    "id": "journal-staff-and-crystals-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-staff-and-crystals-2026.jpg",
+    "w": 2000,
+    "h": 1347,
+    "widths": [400, 600, 800, 1200, 1600],
+    "title": "Staff and Crystals",
+    "detail": "ink, sketchbook page",
+    "year": 2026,
+    "alt": "A sketchbook page of ink objects: a long ornate staff with a crystal head across the top, a crescent-moon charm, a crystal cluster and small hatched shards."
+  },
+  {
+    "id": "journal-circles-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-circles-2026.jpg",
+    "w": 2000,
+    "h": 1237,
+    "widths": [400, 600, 800, 1200, 1600],
+    "title": "Circles",
+    "detail": "ink, sketchbook page",
+    "year": 2026,
+    "alt": "Ink circles of every size packed edge to edge across the page, a few with words written inside them."
+  },
+  {
+    "id": "journal-flowers-are-amazing-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-flowers-are-amazing-2026.jpg",
+    "w": 2000,
+    "h": 1302,
+    "widths": [400, 600, 800, 1200, 1600],
+    "title": "Flowers Are Amazing",
+    "detail": "ink, sketchbook page",
+    "year": 2026,
+    "alt": "A sketchbook page of ink flowers scattered across it: a large poppy, tulips, buds and sprigs, with \"Beautiful Day!\" and \"Flowers are amazing!\" in the margins."
+  },
+  {
+    "id": "journal-flowers-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-flowers-2026.jpg",
+    "w": 2000,
+    "h": 1256,
+    "widths": [400, 600, 800, 1200, 1600],
+    "title": "Flowers, Do You Like",
+    "detail": "ink, sketchbook page",
+    "year": 2026,
+    "alt": "A sketchbook page filled with ink flowers: roses, a lily, poppies, buds and long stems, with \"Flower, do you like\" written sideways."
+  },
+  {
+    "id": "journal-lily-close-up-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-lily-close-up-2026.jpg",
+    "w": 2000,
+    "h": 1155,
+    "widths": [400, 600, 800, 1200, 1600],
+    "title": "Lily, Close Up",
+    "detail": "detail of Flowers, Do You Like, ink",
+    "year": 2026,
+    "alt": "Close-up of an ink lily among buds and leaves."
+  },
+  {
+    "id": "journal-stems-close-up-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-stems-close-up-2026.jpg",
+    "w": 2000,
+    "h": 1020,
+    "widths": [400, 600, 800, 1200, 1600],
+    "title": "Stems, Close Up",
+    "detail": "detail of Flowers, Do You Like, ink",
+    "year": 2026,
+    "alt": "Close-up of two long ink stems, one with a feathery head and one with a round bloom, beside the handwritten \"Flower, do you like\"."
+  },
+  {
+    "id": "journal-blooms-close-up-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-blooms-close-up-2026.jpg",
+    "w": 2000,
+    "h": 1496,
+    "widths": [400, 600, 800, 1200, 1600],
+    "title": "Blooms, Close Up",
+    "detail": "detail of Flowers, Do You Like, ink",
+    "year": 2026,
+    "alt": "Close-up of ink blooms and two mushroom-like flowers."
+  },
+  {
+    "id": "journal-drift-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-drift-2026.jpg",
+    "w": 2000,
+    "h": 1213,
+    "widths": [400, 600, 800, 1200, 1600],
+    "title": "Drift",
+    "detail": "ink, sketchbook page",
+    "year": 2026,
+    "alt": "Loose flowing ink lines forming abstract shapes, faces and figures."
+  },
+  {
+    "id": "journal-candle-studies-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-candle-studies-2026.jpg",
+    "w": 2000,
+    "h": 1199,
+    "widths": [400, 600, 800, 1200, 1600],
+    "title": "Candle Studies",
+    "detail": "ink, sketchbook page",
+    "year": 2026,
+    "alt": "Ink studies of candles and holders, a tall candle in a frame labelled \"Shody Finga\", and small notes."
+  },
+  {
+    "id": "journal-akira-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-akira-2026.jpg",
+    "w": 2000,
+    "h": 1212,
+    "widths": [400, 600, 800, 1200, 1600],
+    "title": "1980's Akira",
+    "detail": "ink, fan drawing after Akira (1988), sketchbook page",
+    "year": 2026,
+    "alt": "A dense ink drawing of a rider leaning on a long futuristic motorcycle, speed lines behind, under the title \"1980's Akira\"."
+  },
+  {
+    "id": "journal-objects-and-clock-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-objects-and-clock-2026.jpg",
+    "w": 1300,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Objects and Clock",
+    "detail": "ink, sketchbook page",
+    "year": 2026,
+    "alt": "A page of small ink objects: a grandfather clock, lanterns, a round shield, a mushroom house, a sun in a frame and scattered gems."
+  },
+  {
+    "id": "journal-star-gate-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-star-gate-2026.jpg",
+    "w": 2000,
+    "h": 1227,
+    "widths": [400, 600, 800, 1200, 1600],
+    "title": "Star Gate",
+    "detail": "ink, sketchbook page",
+    "year": 2026,
+    "alt": "A detailed ink landscape: a ring-shaped stone gate on the left, a path past small huts and figures toward a long bridge over water, a tall wooden wall on the right and mountains behind."
+  },
+  {
+    "id": "journal-boxes-2026",
+    "kind": "journal",
+    "src": "assets/images/art/journal-boxes-2026.jpg",
+    "w": 1224,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "All the Boxes",
+    "detail": "ink, sketchbook page",
+    "year": 2026,
+    "alt": "A sketchbook page of small hatched ink cubes turned at different angles, arranged in a loose heart shape, above the words \"All the boxes in the world couldn't amount to you. But do you like boxes?\""
+  },
+  {
+    "id": "journal-sinnoh-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-sinnoh-2025.jpg",
+    "w": 2000,
+    "h": 1283,
+    "widths": [400, 600, 800, 1200, 1600],
+    "title": "Sinnoh",
+    "detail": "ink and coloured pencil, fan drawing after Pokémon, sketchbook page",
+    "year": 2025,
+    "alt": "Eight Sinnoh gym badges from Pokémon drawn in boxes and coloured in, above a Poké Ball and the word Sinnoh in outlined letters."
+  },
+  {
+    "id": "journal-lost-shrine-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-lost-shrine-2025.jpg",
+    "w": 1135,
+    "h": 2000,
+    "widths": [400, 600, 800],
+    "title": "The Lost Shrine of Zagawa",
+    "detail": "ink, sketchbook page",
+    "year": 2025,
+    "alt": "A hatched ink drawing of a hulking stone idol with a round mouth, under the title \"The Lost Shrine of Zagawa (mini)\"."
+  },
+  {
+    "id": "journal-figure-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-figure-2025.jpg",
+    "w": 1215,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Figure",
+    "detail": "ink, sketchbook page",
+    "year": 2025,
+    "alt": "A loose ink figure stretched across the page, a face in the middle, a ladder at the top left and a round shield at the bottom."
+  },
+  {
+    "id": "journal-circles-and-triangle-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-circles-and-triangle-2025.jpg",
+    "w": 1178,
+    "h": 2000,
+    "widths": [400, 600, 800],
+    "title": "Circles and Triangle",
+    "detail": "ink, sketchbook page",
+    "year": 2025,
+    "alt": "Overlapping ink circles around a triangle, a dagger across the top and a crescent-hooked staff along the bottom."
+  },
+  {
+    "id": "journal-no-matter-where-you-go-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-no-matter-where-you-go-2025.jpg",
+    "w": 1305,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "No Matter Where You Go",
+    "detail": "ink, sketchbook page",
+    "year": 2025,
+    "alt": "A crowded ink page: a large triangle with dashed lines, an hourglass, lamps and machines, with \"No matter where you go, there you are\" and \"Hong Kong\" written in."
+  },
+  {
+    "id": "journal-wall-e-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-wall-e-2025.jpg",
+    "w": 1254,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "WALL-E",
+    "detail": "ink, fan drawing after WALL-E (2008), sketchbook page",
+    "year": 2025,
+    "alt": "Hatched ink cubes and a crescent above the robot WALL-E's binocular eyes and tread, with the name written down the middle."
+  },
+  {
+    "id": "journal-you-are-what-you-choose-to-be-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-you-are-what-you-choose-to-be-2025.jpg",
+    "w": 1127,
+    "h": 2000,
+    "widths": [400, 600, 800],
+    "title": "You Are What You Choose to Be, Sketchbook",
+    "detail": "ink, fan drawing after The Iron Giant (1999), sketchbook page",
+    "year": 2025,
+    "alt": "An ink drawing of the Iron Giant's head and shoulder from below, round dark eyes, with \"You are what you choose to be\" written beside it."
+  },
+  {
+    "id": "journal-glasses-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-glasses-2025.jpg",
+    "w": 1333,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Glasses",
+    "detail": "ballpoint, sketchbook page",
+    "year": 2025,
+    "alt": "Ballpoint lenses and spheres in different shading styles, one cut open, a sharp cone in the corner, with \"August 4th 2025\" and \"Realized: common sense to make the impossible possible\" written at the top."
+  },
+  {
+    "id": "journal-element-table-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-element-table-2025.jpg",
+    "w": 1267,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Element Table, or I Despise Parallel Lines",
+    "detail": "ink, sketchbook page",
+    "year": 2025,
+    "alt": "A hand-drawn periodic table in ink, its rows of element boxes slanting in perspective, titled \"Element table of: I despise parallel lines\" down the left side."
+  },
+  {
+    "id": "journal-element-table-continued-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-element-table-continued-2025.jpg",
+    "w": 1181,
+    "h": 2000,
+    "widths": [400, 600, 800],
+    "title": "Element Table, Continued",
+    "detail": "ink, sketchbook page",
+    "year": 2025,
+    "alt": "The hand-drawn periodic table continued in steep perspective: element boxes such as C, N, O, Si, P, S, Se and Po fanning out from a dark hatched corner."
+  },
+  {
+    "id": "journal-column-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-column-2025.jpg",
+    "w": 1363,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Column",
+    "detail": "pencil, sketchpad page",
+    "year": 2025,
+    "alt": "A pencil drawing of a fluted column topped by a ribbed band and a round, eye-like shape, a flower sketched beside it."
+  },
+  {
+    "id": "journal-texture-swatches-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-texture-swatches-2025.jpg",
+    "w": 1209,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Texture Swatches",
+    "detail": "ink, sketchbook page",
+    "year": 2025,
+    "alt": "Ink texture practice: rows of hatched rectangles from light to dark, a scribbled ball, rings, cubes and cylinders."
+  },
+  {
+    "id": "journal-el-tren-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-el-tren-2025.jpg",
+    "w": 1333,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "El Tren",
+    "detail": "ink, sketchbook page",
+    "year": 2025,
+    "alt": "A page of ink studies: a shaded sphere, a flower, a sign reading El Tren, a camera, a cluster of grapes, a bird and small objects."
+  },
+  {
+    "id": "journal-folds-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-folds-2025.jpg",
+    "w": 1368,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Folds",
+    "detail": "ink, sketchbook page",
+    "year": 2025,
+    "alt": "Large looping ink folds stacked down the page like a twisted ribbon, with small spirals beside them."
+  },
+  {
+    "id": "journal-spheres-and-tools-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-spheres-and-tools-2025.jpg",
+    "w": 1227,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Spheres and Tools",
+    "detail": "ink, sketchbook page",
+    "year": 2025,
+    "alt": "Ink shading practice: hatched spheres and eggs casting shadows, two cubes, a cylinder and a pipe."
+  },
+  {
+    "id": "journal-birds-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-birds-2025.jpg",
+    "w": 2000,
+    "h": 1285,
+    "widths": [400, 600, 800, 1200, 1600],
+    "title": "Birds",
+    "detail": "ballpoint, sketchbook page",
+    "year": 2025,
+    "alt": "Two ballpoint birds, one perched on a twig and one with a long beak, a tulip and a paintbrush beside them, with handwritten notes in the corners."
+  },
+  {
+    "id": "journal-bird-and-brush-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-bird-and-brush-2025.jpg",
+    "w": 1287,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Bird and Brush",
+    "detail": "ballpoint, sketchbook page",
+    "year": 2025,
+    "alt": "A bird with a long beak dipping toward a paintbrush, drawn in loose blue-violet ballpoint lines."
+  },
+  {
+    "id": "journal-questions-2025",
+    "kind": "journal",
+    "src": "assets/images/art/journal-questions-2025.jpg",
+    "w": 1399,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Questions",
+    "detail": "pencil, sketchpad page",
+    "year": 2025,
+    "alt": "A pencil drawing on a spiral sketchpad: a large swirling rose-like spiral shaded in soft grey, a dark feathered shape sweeping across its top, the word \"Questions\" faint along the bottom."
+  },
+  {
+    "id": "journal-armory-2024",
+    "kind": "journal",
+    "src": "assets/images/art/journal-armory-2024.jpg",
+    "w": 1385,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Armory",
+    "detail": "pencil, sketchpad page",
+    "year": 2024,
+    "alt": "A soft pencil scene of stone ruins: arches, steps and a tower in grey shading, \"Armory\" written in the lower corner."
+  },
+  {
+    "id": "journal-minecraft-days-2024",
+    "kind": "journal",
+    "src": "assets/images/art/journal-minecraft-days-2024.jpg",
+    "w": 1346,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Minecraft Days",
+    "detail": "ballpoint, sketchbook page",
+    "year": 2024,
+    "alt": "A loose ballpoint sketch of a blocky house, with \"Minecraft Days\" and a pickaxe drawn above it."
+  },
+  {
+    "id": "journal-waves",
+    "kind": "journal",
+    "src": "assets/images/art/journal-waves.jpg",
+    "w": 1194,
+    "h": 2000,
+    "widths": [400, 600, 800],
+    "title": "Waves",
+    "detail": "ink, sketchbook page",
+    "year": null,
+    "alt": "Dense ink contour lines bending into vertical waves across the whole page."
+  },
+  {
+    "id": "journal-falcons",
+    "kind": "journal",
+    "src": "assets/images/art/journal-falcons.jpg",
+    "w": 1391,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Falcons",
+    "detail": "ink, sketchbook page",
+    "year": null,
+    "alt": "A page of notes on falcons, the lanner, peregrine, gyrfalcon and merlin, each beside a small ink sketch of a falcon's head in a box."
+  },
+  {
+    "id": "journal-the-compleat-angler",
+    "kind": "journal",
+    "src": "assets/images/art/journal-the-compleat-angler.jpg",
+    "w": 1303,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "The Compleat Angler",
+    "detail": "ink, sketchbook page",
+    "year": null,
+    "alt": "A grid of small framed ink sketches of fish, each labelled with its common and Latin name: tench, perch, carp, bream, salmon, luce, trout, umber, chub, grayling, barbel and eel."
+  },
+  {
+    "id": "journal-rose-studies",
+    "kind": "journal",
+    "src": "assets/images/art/journal-rose-studies.jpg",
+    "w": 1436,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Rose Studies",
+    "detail": "ink, sketchbook page",
+    "year": null,
+    "alt": "Roses, buds and leaves in loose ink outlines inside a hand-drawn frame, one bloom shaded densely at the bottom."
+  },
+  {
+    "id": "journal-pencil-trees",
+    "kind": "journal",
+    "src": "assets/images/art/journal-pencil-trees.jpg",
+    "w": 1524,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Pencil Trees",
+    "detail": "pencil, sketchpad page",
+    "year": null,
+    "alt": "Rows of soft pencil trees leaning the same way, faint and grey, with small round shrubs."
+  },
+  {
+    "id": "journal-form-study",
+    "kind": "journal",
+    "src": "assets/images/art/journal-form-study.jpg",
+    "w": 1390,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Form Study",
+    "detail": "pencil, sketchpad page",
+    "year": null,
+    "alt": "Pencil shading practice: cubes, spheres, a pumpkin, a flower and gradient patches spread over the page."
+  },
+  {
+    "id": "journal-bam",
+    "kind": "journal",
+    "src": "assets/images/art/journal-bam.jpg",
+    "w": 1383,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "BAM",
+    "detail": "marker and coloured pencil, sketchpad page",
+    "year": null,
+    "alt": "The word BAM in bold graffiti letters, filled with green and outlined thickly in black."
+  },
+  {
+    "id": "journal-amp",
+    "kind": "journal",
+    "src": "assets/images/art/journal-amp.jpg",
+    "w": 1367,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "AMP",
+    "detail": "marker and coloured pencil, sketchpad page",
+    "year": null,
+    "alt": "The word AMP in bold graffiti letters, filled with blue and outlined thickly in black."
+  },
+  {
+    "id": "journal-webo",
+    "kind": "journal",
+    "src": "assets/images/art/journal-webo.jpg",
+    "w": 1576,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Webo",
+    "detail": "ballpoint, sketchbook page",
+    "year": null,
+    "alt": "A ballpoint sketch of a round, stacked robot-like figure with goggle eyes, labelled Webo, part of another drawing at the right edge."
+  },
+  {
+    "id": "journal-soft-spheres",
+    "kind": "journal",
+    "src": "assets/images/art/journal-soft-spheres.jpg",
+    "w": 1253,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Soft Spheres",
+    "detail": "pencil, sketchpad page",
+    "year": null,
+    "alt": "Pencil spheres of different sizes shaded softly in grey, one stippled with dots, each casting a shadow."
+  },
+  {
+    "id": "journal-waltz-of-the-flowers",
+    "kind": "journal",
+    "src": "assets/images/art/journal-waltz-of-the-flowers.jpg",
+    "w": 1413,
+    "h": 2000,
+    "widths": [400, 600, 800, 1200],
+    "title": "Waltz of the Flowers",
+    "detail": "pencil, sketchpad page",
+    "year": null,
+    "alt": "Faint looping pencil lines filling the page, with \"Waltz of the Flowers\" written down the right side."
   }
 ]

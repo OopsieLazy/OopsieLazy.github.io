@@ -8,6 +8,8 @@ any HTML error the validator could catch. This finds four common slips:
      The check is case-exact: Windows forgives "Bridge.png" for "bridge.png", the web server doesn't.
   3. Two entries with the same "id" (the second one's link would open the first one).
   4. An id in data/home.json's lists that no project or photo has (Home skips it quietly).
+  5. A smaller copy listed in a photo's "widths" that isn't there (tools/art.py makes them: run it,
+     then commit the copies with the photo). The page would offer the browser a missing file.
 
 Run it by hand from the repo root (no installs, plain Python 3):
     python tools/check-data.py
@@ -62,6 +64,19 @@ def main():
         for text in strings(data):
             if text.startswith(LOCAL_PREFIXES) and not exists_exact(text.split("#")[0]):
                 problems.append(f"{name}: no file at {text}")
+
+        # 5. Copies: "src": "x/harbour.jpg" with "widths": [400, 800] needs harbour-400.jpg and harbour-800.jpg
+        #    (the same name rule as tools/art.py copy_path and js/datacript.js copyOf)
+        for entry in data if isinstance(data, list) else []:
+            if isinstance(entry, dict) and isinstance(entry.get("src"), str) and "widths" in entry:
+                if not isinstance(entry["widths"], list):
+                    problems.append(f"{name}: \"widths\" of {entry['src']} should be a list like [400, 600] (run python tools/art.py)")
+                    continue
+                src = Path(entry["src"])
+                for width in entry["widths"]:
+                    copy = (src.parent / f"{src.stem}-{width}{src.suffix}").as_posix()
+                    if not exists_exact(copy):
+                        problems.append(f"{name}: no copy at {copy} (run python tools/art.py)")
 
         # 3. Duplicate ids (projects.json, art.json and code.json are lists of entries)
         if isinstance(data, list):
