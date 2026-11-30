@@ -122,6 +122,12 @@
   padding: 4cqi 4cqi 4cqi 20cqi;       /* the left padding leaves room for the stat column */
 }
 
+/* No numbers yet, so no stat column: the picture centres in the whole window.
+   :has() asks "does this box contain…?"; a browser without it keeps the gap, no harm */
+.card-art:not(:has(.card-stats)) img {
+  padding-left: 4cqi;
+}
+
 .card-art::before,
 .card-art::after {
   content: "";
@@ -198,12 +204,16 @@
 }
 
 /* Footer = an engineering drawing's title block: REV | DIFFICULTY | DATE.
-   The small labels come from ::before, so they're decoration, not content */
+   The small labels come from ::before, so they're decoration, not content.
+   A Home card only gets the cells it has numbers for (homcript.js), so the columns aren't
+   fixed: grid-auto-flow: column puts each cell in a new 1fr column, and DIFFICULTY spans two.
+   All three cells = 1fr 2fr 1fr, as before; DATE alone fills the whole block */
 .card-foot {
   bottom: 3%;
   height: 9%;
   display: grid;
-  grid-template-columns: 1fr 2fr 1fr;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   border: 0.4cqi solid var(--color-blueprint-ink);
 }
 
@@ -234,7 +244,7 @@
 .card-date::before { content: "DATE"; }
 /* The foot cells are grids, so the filled stars and the .star-empty span are two grid items:
    grid-auto-flow: column keeps them on one line, justify-content centres the pair */
-.card-difficulty { grid-auto-flow: column; justify-content: center; font-size: 3.6cqi; letter-spacing: 0.1em; }
+.card-difficulty { grid-column: span 2; grid-auto-flow: column; justify-content: center; font-size: 3.6cqi; letter-spacing: 0.1em; }
 .star-empty { opacity: 0.35; }         /* faint, so 3 stars out of 5 reads as 3, not 5 */
 
 /* 2.1: a card can name its own footer cells, e.g. <span data-label="SINCE">2019</span>.

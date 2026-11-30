@@ -111,15 +111,41 @@ function arrange(tiles, settings) {
 /* ---------- The flip cards (2.0c; in a slide-open drawer since 2026-11-24) ---------- */
 
 // One Blueprint card. The values in the corners are DERIVED, not typed:
-// card number from its place, "v8" from iterations, stars from difficulty
+// card number from its place, "v8" from iterations, stars from difficulty.
+// ONLY WHAT'S IN THE JSON SHOWS (owner, 2026-11-29: "nothing shows unless in the json"):
+// a stat you haven't filled in leaves no slot, no dash. Add "parts": 1 to projects.json later
+// and the slot appears by itself, here and in the CAD page's facts (sectcript.js)
 function buildCard(project, index, total) {
     const stats = project.stats || {};
-    // A missing stat shows a dash instead of "undefined"
-    const show = (value, unit = "") => (value === undefined || value === null) ? "–" : `${value}${unit}`;
-    const difficulty = Math.min(5, Math.max(0, stats.difficulty ?? 0)); // keep it within 0–5
+    const has = (value) => value !== undefined && value !== null && value !== "";
 
-    const stat = (icon, value, label) =>
-        make("span", "card-stat", make("span", "card-icon", icon), make("b", "", value), make("small", "", label));
+    // Each stat slot is made only if its number exists. filter(Boolean) drops the nulls,
+    // so the column holds 0 to 4 slots and CSS spaces whatever is left evenly
+    const stat = (icon, value, label, unit = "") => has(value)
+        ? make("span", "card-stat", make("span", "card-icon", icon), make("b", "", `${value}${unit}`), make("small", "", label))
+        : null;
+    const slots = [
+        stat("↻", stats.iterations, "Iter"),
+        stat("⚙", stats.parts, "Parts"),
+        stat("⏱", stats.printHours, "Print", "h"),
+        stat("◆", stats.difficulty, "Diff")
+    ].filter(Boolean);
+
+    // The title block along the bottom, same rule: a cell only for a value you gave
+    const foot = [];
+    if (has(stats.iterations) && stats.iterations > 0) foot.push(make("span", "card-rev", `v${stats.iterations}`));
+    if (has(stats.difficulty)) {
+        const difficulty = Math.min(5, Math.max(0, stats.difficulty)); // keep it within 0–5
+        // Empty stars get their own span so the CSS can fade them (tiny ☆ and ★ look alike)
+        foot.push(make("span", "card-difficulty",
+            "★".repeat(difficulty),
+            make("span", "star-empty", "☆".repeat(5 - difficulty))
+        ));
+    }
+    if (has(project.year)) foot.push(make("span", "card-date", String(project.year)));
+
+    const art = make("span", "card-art", makeImage(project.image));
+    if (slots.length) art.append(make("span", "card-stats", ...slots));   // no numbers: no column at all
 
     const card = make("a", "bp-card",
         make("span", "card-top",
@@ -127,30 +153,14 @@ function buildCard(project, index, total) {
             make("span", "card-name", project.name),
             make("span", "card-number", `${twoDigits(index + 1)}/${twoDigits(total)}`)
         ),
-        make("span", "card-art",
-            makeImage(project.image),
-            make("span", "card-stats",
-                stat("↻", show(stats.iterations), "Iter"),
-                stat("⚙", show(stats.parts), "Parts"),
-                stat("⏱", show(stats.printHours, "h"), "Print"),
-                stat("◆", show(stats.difficulty), "Diff")
-            )
-        ),
+        art,
         make("span", "card-type", project.type || ""),
         make("span", "card-text",
             make("span", "card-desc", project.description || ""),
             make("span", "card-flavor", project.flavor || "")
-        ),
-        make("span", "card-foot",
-            make("span", "card-rev", show(stats.iterations ? `v${stats.iterations}` : undefined)),   // 0 or missing: a dash
-            // Empty stars get their own span so the CSS can fade them (tiny ☆ and ★ look alike)
-            make("span", "card-difficulty",
-                "★".repeat(difficulty),
-                make("span", "star-empty", "☆".repeat(5 - difficulty))
-            ),
-            make("span", "card-date", show(project.year))
         )
     );
+    if (foot.length) card.append(make("span", "card-foot", ...foot));
     // It's a link because it GOES somewhere (a <button> DOES something on the page).
     // aria-label gives it a short name; otherwise a screen reader would read every stat
     card.href = projectHref(project);
