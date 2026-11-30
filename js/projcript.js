@@ -119,9 +119,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Degrees per SECOND (task 1.15e). It used to be 0.1° per FRAME, so a 120 Hz screen
     // spun twice as fast as a 60 Hz one. 6°/s is the old speed on a 60 Hz screen
     const SPIN_DEG_PER_SEC = 6;
-    // The turn to a picked sheet: fast at first, then settling gently (an "ease-out" curve)
-    const TURN_MS = 900;
-    const TURN_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+    // The turn to a picked sheet takes the same time and curve as the popup and the ring's glide
+    // (ONE GLIDE, projyles.css: --glide-speed, --glide-ease), so turning, shrinking and opening
+    // read as one movement. Read from the CSS, so the length lives in one place
+    const glide = getComputedStyle(document.getElementById("slideshow"));
+    const TURN_MS = parseFloat(glide.getPropertyValue("--glide-speed")) || 700;
+    const TURN_EASE = glide.getPropertyValue("--glide-ease").trim() || "ease-in-out";
+    // After a stop, the spin speeds up gently over this long instead of jumping to full speed
+    const SPIN_EASE_IN_MS = 1200;
+    let restartTimer = null;   // the spin's restart, waiting for the ring to glide back
     let spinning = true;
     let selectedFigure = null;
 
@@ -286,8 +292,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         slideshow.classList.remove("is-open");   // the CSS animates the popup closed (projyles.css, POPUP)
         setExpanded(selectedFigure, false);
         selectedFigure = null;
-        spinning = true;
-        updateSpin();
+        // Spin again once the ring has glided back to full size, not while it's still moving
+        // (two movements at once read as a jolt). If another sheet is picked first, its click
+        // clears this timer
+        clearTimeout(restartTimer);
+        // The ring waits --ring-close-delay before gliding back (projyles.css), so add that too
+        const ringWait = parseFloat(getComputedStyle(slideshow.querySelector(".entire-content")).getPropertyValue("--ring-close-delay")) || 0;
+        restartTimer = setTimeout(() => {
+            spinning = true;
+            updateSpin();
+        }, reduceMotion ? 0 : TURN_MS + ringWait);
     }
 
     figures.forEach((fig, i) => {
@@ -303,6 +317,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             selectedFigure = fig;
             setExpanded(fig, true);
 
+            clearTimeout(restartTimer);   // a restart still waiting from a close: cancel it
             spinning = false;
             updateSpin();   // stops the animation and leaves the ring's angle in currentRotation
 
@@ -369,6 +384,25 @@ document.addEventListener("DOMContentLoaded", async () => {
             [{ transform: ringTransform(currentRotation) }, { transform: ringTransform(currentRotation + 360) }],
             { duration: TURN_PERIOD_MS, iterations: Infinity }
         );
+        easeIn(spinAnimation);
+    }
+
+    // A smooth start: playbackRate is the animation's speed (1 = normal, 0 = still). It climbs
+    // from 0 to 1 along a "smoothstep" curve (3t² - 2t³: flat at both ends), so the ring gathers
+    // speed like something with weight instead of jumping to full speed. Changing playbackRate
+    // keeps the animation's place, so the ring never skips. Each frame checks the animation is
+    // still the current one: a stop meanwhile (hover, Pause, a pick) ends the climb
+    function easeIn(animation) {
+        if (reduceMotion) return;
+        const start = performance.now();
+        animation.playbackRate = 0;
+        const step = (now) => {
+            if (spinAnimation !== animation) return;
+            const t = Math.min(1, (now - start) / SPIN_EASE_IN_MS);
+            animation.playbackRate = t * t * (3 - 2 * t);
+            if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
     }
 
     function stopSpin() {
