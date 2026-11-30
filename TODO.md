@@ -1,49 +1,50 @@
 # TODO
 
-*Rebuilt from PLAN.md on 2026-11-28. Edit PLAN.md, then ask Claude to rebuild this.*
+*Rebuilt from PLAN.md on 2026-11-29. Edit PLAN.md, then ask Claude to rebuild this.*
 
 **Live as staging:** https://nottco.ca (`noindex` until the launch bar below is met).
 
-## Now (branch `feat/o6-pass`, roadmap 1.5: About)
-- [ ] Look it over at http://localhost:8000: the new About text and At a glance, Art's 10 new photos and Travel wall, the funnel on CAD (carousel, list, Home).
-- [ ] Commit, push, open the PR, merge (commands in Claude's hand-off). Done when nottco.ca shows the funnel.
-- [ ] Re-render the funnel on grey (Fusion: Render, Scene Settings, Background, Solid color, RGB 178), save it over `assets/images/parametric-funnel/funnel-render.png`, run `python tools/render.py assets/images/parametric-funnel/funnel-render.png`.
+## Now (branch `feat/launch-prep`, roadmap 1.5 to 1.7)
+- [ ] Look it over at http://localhost:8000: Home's "Featured cards", Contact's "Open to…" line, the stacked Day Night Auto on a narrow window, and the CAD page: pick a sheet (the drawer and the ring glide together), close it (the spin eases back in).
+- [ ] Commit (8 commits), push, open the PR (commands in Claude's hand-off).
+- [ ] Read the PR's checks: "Validate HTML" and "Site checks" (links, pages). This is the new checks' first real run; if one is red, send Claude its last lines.
+- [ ] Merge. Done when nottco.ca's Home cards show no dashes.
 
 ## Owner: ingredients (✱ blocks launch: send these and Claude fits them in)
-- [ ] About: pick lead A, B or C (B and C wait in a comment above the lead in `aboutme.html`), and confirm the tool years in At a glance (6/6/5 are estimates).
-- [ ] About: check the row's captions and alt text (is the makerspace photo you?). Art: the bike's year, if you know it.
-- [ ] Art: the years of the three sketchbook pages (2026 is when they were photographed), where Green Flames was shot, and whether the Iron Giant fan drawing stays (credited to the 1999 film).
-- [ ] Optional: re-shoot the roses page in even light (no shadow) and send it.
-- [ ] ✱ CAD: for each project, the true facts only: year, versions, parts, print time (no filament yet). The funnel has none yet.
-- [ ] CAD: the MakerWorld page address of each project, later, if you still link them (the MakerWorld button only shows when there's an address).
-- [ ] ✱ CAD: square renders, 1600 x 1600, same angle, grey RGB 178, then `tools/render.py`. Plus a photo of each part in use, in `assets/images/<id>/`.
-- [ ] ✱ CAD: which MakerWorld models join the page (shortlist: LEGO brick, Magnetic Backgammon v2, Mini Parallettes, Camera "Tripod", UV Curing Station, Geoboard), then each one's files (README, "What to gather first").
-- [ ] Art: check the draft titles of the 10 new photos in `data/art.json` (Eye of gears, Reaching hand, Safety first...).
-- [ ] CAD: a drawing sheet per project (PNG + PDF, README "Add a project"), and MakerWorld numbers for published ones (README "Update MakerWorld numbers").
-- [ ] About: certifications once you hold them (issuer, title, date, verification link).
-- [ ] Optional: re-straighten Gaura and bumblebee (Photos: Edit, Vertical / Straighten), more Art photos, the Red Wings sculptor's name, an AUDA README.
+- [ ] ✱ CAD: the true parts, print hours and difficulty per project, only the ones you know (gathering now; each appears by itself once it's in `projects.json`). The funnel has none yet.
+- [ ] ✱ CAD: renders for Magnetic Backgammon v2, Camera "Tripod" and UV Curing Station (2020 or 2021?).
+- [ ] CAD: read the problem sentences and the new projects' text in `data/projects.json` (`writeup`, `description`, `alt`); change anything that isn't how it happened.
+- [ ] Fill in the table at the top of `MAINTENANCE.md` (where the domain was bought, when it renews).
+- [ ] CAD: photos of the printed parts you have (first in each project's gallery; the render stays the cover).
+- [ ] CAD: the MakerWorld address of each published project (the button only shows with one; P6 needs them too).
+- [ ] About: pick lead A, B or C (B and C wait in a comment in `aboutme.html`); confirm the tool years in At a glance.
+- [ ] About: check the row's captions and alt text (is the makerspace photo you?).
+- [ ] Art: the years of the three sketchbook pages, where Green Flames was shot, whether the Iron Giant fan drawing stays, and the draft titles of the 10 new photos.
+- [ ] Optional: re-shoot the roses page in even light; re-straighten Gaura and bumblebee; drawings per project; certifications once you hold them.
 
 ## Owner: decisions and checks
-- [ ] MakerWorld updater (D63 accepted, P6): save your profile page and one model page (Ctrl+S, "Webpage, complete") into `references/`, and read MakerWorld's terms on automated access.
-- [ ] Home cards: keep difficulty on them, or drop it as on the CAD page?
-- [ ] Read the six page descriptions (each page's `<head>`); change any you'd say differently.
-- [ ] Résumé: add GitHub to the PDF (it links MakerWorld and email only).
+- [ ] D65: a page per CAD project after launch (generated by `tools/pages.py`, current layout kept as the index)? Yes or no.
+- [ ] Home cards: keep difficulty (stars) once you have the numbers, or leave it off like the CAD page?
+- [ ] Read the six page descriptions (each page's `<head>`), About's new one included; change any you'd say differently.
+- [ ] Résumé: add GitHub to the PDF (README "Replace the résumé").
+- [ ] MakerWorld updater (P6): save your profile page and one model page (Ctrl+S, "Webpage, complete") into `references/`; read MakerWorld's terms on automated access.
 - [ ] Click **Verify** for nottco.ca again (GitHub: profile, Settings, Pages).
 
 ## Next for Claude (in PLAN order)
-- [ ] 1.5 part 2 on `feat/o6-text`: O6 text pass on Contact and Code to match About.
-- [ ] 1.6 L4a automatic checks (links, accessibility, Lighthouse) on every PR (`ci/site-checks`).
-- [ ] 1.7 R7 "How to change things" in README (`docs/how-to`).
-- [ ] 1.9 (after launch) P6 `tools/makerworld.py`, once the MakerWorld addresses and saved pages are in.
-- [ ] After launch: workshop (tower roof, night lab, sound, Loft), then Phase P (CAD downloads, Code Lens, Bookshelf, CL Buddy, Shop, Print queue).
+- [ ] 1.75 `perf/image-sizes`: smaller picture copies for Home, Art, About and the CAD thumbnails (Home is 8.5 MB on a phone's first view). Plan for the owner first.
+- [ ] 1.8 prep: `robots.txt` and `sitemap.xml` for the launch PR.
+- [ ] Fix whatever the first run of the new checks finds (if anything).
+- [ ] Fit in the owner's CAD facts, renders and MakerWorld models as they arrive.
+- [ ] 1.9 (after launch) P6 `tools/makerworld.py`, once the addresses and saved pages are in.
+- [ ] After launch: workshop (tower roof, night lab, sound, Loft), then Phase P.
 
 ## Launch bar (all true before the link goes out)
-- [x] Every nav link leads to a finished page; no placeholder pictures left (About row done 2026-11-28).
-- [ ] No made-up project facts (CAD stats).
+- [x] Every nav link leads to a finished page; no placeholder pictures left.
+- [x] No made-up project facts: placeholders removed on this branch; flavor lines kept (owner, 2026-11-29).
 - [x] L1b and L2 built; validator 0 errors.
-- [ ] Lighthouse accessibility and a real-phone test pass on nottco.ca.
-- [ ] L3 (you): remove `noindex` (its own PR), then secret scanning, push protection, wiki off, auto-delete head branches.
+- [ ] Lighthouse accessibility passes (checked on every PR from this one). Real-phone test passed 2026-11-29.
+- [ ] L3 (you): remove `noindex` (its own PR, then make SEO an error in `.github/lighthouserc.json`), then secret scanning, push protection, wiki off, auto-delete head branches.
 
 ## Git
-- On `feat/o6-pass`, cut from `main` after #51; `main` matches `origin/main` (0 ahead, 0 behind).
-- Uncommitted: 16 changed files, 14 new photos and renders, `tools/render.py`. Next: the commands in Claude's hand-off.
+- On `feat/launch-prep`, cut from `main` after #52; `main` matches `origin/main` (0 ahead, 0 behind).
+- Uncommitted: 29 changed files, 22 new (`.github/` checks, `tools/check-data.py`, the new renders). Next: the commands in Claude's hand-off.

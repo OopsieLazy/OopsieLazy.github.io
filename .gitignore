@@ -14,6 +14,7 @@ desktop.ini
 # Logs and dependencies (if a tool ever creates them)
 *.log
 node_modules/
+__pycache__/
 
 # Private design references (other people's copyrighted images): kept on this computer only, never pushed
 references/
@@ -22,3 +23,6 @@ references/
 # in a site but not sharing the files, so they stay on this computer. tools/workshop.py turns
 # them into the finished images in assets/images/workshop/, which are committed instead
 assets-src/
+
+# Lighthouse CI's reports, if you ever run it on this computer (the GitHub check keeps its own copy)
+.lighthouseci/

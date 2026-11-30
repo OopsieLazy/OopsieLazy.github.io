@@ -65,6 +65,13 @@
   color: var(--color-muted);
 }
 
+/* What you're open to (O6): in the text colour, not grey, because it's the line a recruiter
+   is looking for. Tucked closer to the line above, so the two read as one note */
+.tb-cell .tb-open {
+  margin-top: var(--space-1);
+  color: var(--color-ink);
+}
+
 /* An empty status line takes no space until it says something */
 #copy-status:empty {
   margin: 0;

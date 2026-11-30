@@ -14,16 +14,18 @@
     "featured": true,
     "description": "Bridge for an electric guitar, refit until the string spacing was right.",
     "flavor": "Eight versions until the strings sat true.",
-    "stats": { "iterations": 8, "parts": 5, "printHours": 6, "difficulty": 4 }
+    "stats": { "iterations": 8 },
+    "writeup": ["The problem: the string spacing had to come out right, and it took eight versions to get there."]
   },
   {
     "id": "end-stop-cap",
     "name": "End Stop Cap",
     "image": "assets/images/geetech-end-stop-cap-v4.png",
     "thumb": "assets/images/geetech-end-stop-cap-v4-small.png",
-    "alt": "End stop cap for a Geetech 3D printer, CAD render",
+    "alt": "End stop cap for a Geetech 3D printer, CAD render: a blue square cap with a hexagon window and four screw holes",
     "images": [
-      {"src": "assets/images/geetech-end-stop-cap-v4.png", "alt": "End stop cap for a Geetech 3D printer, CAD render", "kind": "cad", "caption": "Version 4, CAD render"}
+      {"src": "assets/images/geetech-end-stop-cap-v4.png", "alt": "End stop cap for a Geetech 3D printer, CAD render: a blue square cap with a hexagon window and four screw holes", "kind": "cad", "caption": "Version 4, CAD render"},
+      {"src": "assets/images/geetech-end-stop-cap-v4-inside.png", "alt": "End stop cap, CAD render of the open side: the screw tubes and the ribs inside", "kind": "cad", "caption": "Version 4, the open side"}
     ],
     "type": "Part, 3D print",
     "year": 2024,
@@ -31,37 +33,157 @@
     "featured": true,
     "description": "Geetech end stop cap for 3D printer.",
     "flavor": "Four tries until it clicked on without a screw.",
-    "stats": { "iterations": 4, "parts": 1, "printHours": 1, "difficulty": 2 }
+    "stats": { "iterations": 4 },
+    "writeup": ["The problem: the printer's end stop needed a cap that holds without a screw."]
   },
   {
     "id": "latch-hinge",
     "name": "Latch Hinge",
     "image": "assets/images/latch-hinge-v1.png",
     "thumb": "assets/images/latch-hinge-v1-small.png",
-    "alt": "Latch hinge, CAD render",
+    "alt": "Latch, CAD render in bronze: a round base with a cone, two hollow arms and a curved bracket",
     "images": [
-      {"src": "assets/images/latch-hinge-v1.png", "alt": "Latch hinge, CAD render", "kind": "cad", "caption": "Version 1, CAD render"}
+      {"src": "assets/images/latch-hinge-v1.png", "alt": "Latch, CAD render in bronze: a round base with a cone, two hollow arms and a curved bracket", "kind": "cad", "caption": "Version 1, CAD render"}
     ],
-    "type": "Mechanism, print-in-place",
+    "type": "Mechanism, CAD practice",
     "year": 2024,
     "tool": "F360",
     "featured": true,
-    "description": "A hinge with a latch that prints as one piece, already assembled.",
-    "flavor": "Printed shut, opened working.",
-    "stats": { "iterations": 1, "parts": 2, "printHours": 3, "difficulty": 3 }
+    "description": "A hinge latch, modelled from a YouTube drawing exercise called \"hinge latch test\".",
+    "stats": { "iterations": 1 },
+    "writeup": ["CAD practice: drawn from the exercise sheet, not designed from scratch."]
   },
   {
     "id": "parametric-funnel",
     "name": "Parametric Funnel",
     "image": "assets/images/parametric-funnel/funnel-render.png",
     "thumb": "assets/images/parametric-funnel/funnel-render-small.png",
-    "alt": "Parametric funnel, CAD render: a wide round rim over a cone that narrows into a long curved spout",
+    "alt": "Parametric funnel, CAD render: a black funnel with a wide round rim over a cone that narrows into a long curved spout",
     "images": [
-      {"src": "assets/images/parametric-funnel/funnel-render.png", "alt": "Parametric funnel, CAD render: a wide round rim over a cone that narrows into a long curved spout", "kind": "cad", "caption": "CAD render"}
+      {"src": "assets/images/parametric-funnel/funnel-render.png", "alt": "Parametric funnel, CAD render: a black funnel with a wide round rim over a cone that narrows into a long curved spout", "kind": "cad", "caption": "CAD render"}
     ],
     "type": "Part, 3D print",
+    "year": 2026,
     "tool": "F360",
     "featured": false,
-    "description": "A funnel whose size and spout angle are set by parameters, so one model makes any funnel."
+    "description": "A funnel whose size and spout angle are set by parameters, so one model makes any funnel.",
+    "writeup": ["The problem: every bottle wants a different funnel; changing a few parameters remakes this one to fit."]
+  },
+  {
+    "id": "junglesport-endcap",
+    "name": "JungleSport Harness Endcap",
+    "image": "assets/images/junglesport-endcap/endcap-angle.png",
+    "thumb": "assets/images/junglesport-endcap/endcap-angle-small.png",
+    "alt": "Harness bin end cap, CAD render: a flat teardrop-shaped plate with a round sleeve at the bottom and a tapered slot above it",
+    "images": [
+      {"src": "assets/images/junglesport-endcap/endcap-angle.png", "alt": "Harness bin end cap, CAD render from an angle: the round sleeve and the tapered slot above it", "kind": "cad", "caption": "CAD render"},
+      {"src": "assets/images/junglesport-endcap/endcap-front.png", "alt": "Harness bin end cap, CAD render from the front: a teardrop outline with the slot over the round opening", "kind": "cad", "caption": "CAD render, front"}
+    ],
+    "type": "Part, 3D print",
+    "year": 2026,
+    "tool": "F360",
+    "featured": false,
+    "description": "End cap for a climbing harness bin: it slides over the 1 inch pole that holds the harnesses, keeping them clean and organized.",
+    "writeup": ["The problem: harnesses kept loose in a bin get dirty and disorganized; hung on a pole, they stay clean and in order."]
+  },
+  {
+    "id": "sound-case",
+    "name": "Sound System Control Case",
+    "image": "assets/images/sound-case/sound-case-face.png",
+    "thumb": "assets/images/sound-case/sound-case-face-small.png",
+    "alt": "Mounting case for a sound system's control box, CAD render: a black rounded box with a window in its face and a screw tab above and below",
+    "images": [
+      {"src": "assets/images/sound-case/sound-case-face.png", "alt": "Control box case, CAD render of the face: a rounded black box with a stepped window, screw tabs above and below", "kind": "cad", "caption": "CAD render, face"},
+      {"src": "assets/images/sound-case/sound-case-inside.png", "alt": "Control box case, CAD render of the open side: the slots for the scroll wheel and cables", "kind": "cad", "caption": "CAD render, open side"},
+      {"src": "assets/images/sound-case/sound-case-top.png", "alt": "Control box case, CAD render from above: the window, the side slots and one screw tab", "kind": "cad", "caption": "CAD render, from above"}
+    ],
+    "type": "Enclosure, 3D print",
+    "year": 2026,
+    "tool": "F360",
+    "featured": false,
+    "description": "Mounting case for a sound system's control box, with slots for the scroll wheel, the aux cable and power.",
+    "writeup": ["The problem: the control box needed a fixed place to sit, with its scroll wheel, aux cable and power still within reach."]
+  },
+  {
+    "id": "geoboard",
+    "name": "Geoboard",
+    "image": "assets/images/geoboard/geoboard-render.png",
+    "thumb": "assets/images/geoboard/geoboard-render-small.png",
+    "alt": "Geoboard, CAD render: a shallow square red tray with a grid of round pegs",
+    "images": [
+      {"src": "assets/images/geoboard/geoboard-render.png", "alt": "Geoboard, CAD render: a shallow square red tray with a grid of round pegs", "kind": "cad", "caption": "CAD render"}
+    ],
+    "type": "Toy, reverse engineering",
+    "year": 2026,
+    "tool": "F360",
+    "featured": false,
+    "description": "A geoboard, reverse engineered to match a real one's peg spacing.",
+    "writeup": ["The challenge: matching a real geoboard's peg spacing."]
+  },
+  {
+    "id": "lego-brick",
+    "name": "LEGO Brick",
+    "image": "assets/images/lego-brick/lego-brick-render.png",
+    "thumb": "assets/images/lego-brick/lego-brick-render-small.png",
+    "alt": "2 by 4 building brick, CAD render: a red brick with eight studs",
+    "images": [
+      {"src": "assets/images/lego-brick/lego-brick-render.png", "alt": "2 by 4 building brick, CAD render: a red brick with eight studs", "kind": "cad", "caption": "CAD render"}
+    ],
+    "type": "Part, 3D print",
+    "year": 2026,
+    "tool": "F360",
+    "featured": false,
+    "description": "A 2 x 4 brick in the LEGO style. It clicks onto real bricks and holds: good enough as a stand-in."
+  },
+  {
+    "id": "mini-parallettes",
+    "name": "Mini Parallettes",
+    "image": "assets/images/mini-parallettes/parallettes-assembled.png",
+    "thumb": "assets/images/mini-parallettes/parallettes-assembled-small.png",
+    "alt": "Mini parallettes, CAD render: two black triangle legs holding a white bar between them",
+    "images": [
+      {"src": "assets/images/mini-parallettes/parallettes-assembled.png", "alt": "Mini parallettes, CAD render: two black triangle legs holding a white bar between them", "kind": "cad", "caption": "CAD render, assembled"},
+      {"src": "assets/images/mini-parallettes/parallettes-pair.png", "alt": "The two parallette legs side by side, CAD render, black", "kind": "cad", "caption": "CAD render, the two legs"},
+      {"src": "assets/images/mini-parallettes/parallette-leg.png", "alt": "One parallette leg, CAD render: a black triangle frame with a round socket at the top for the bar", "kind": "cad", "caption": "CAD render, one leg"},
+      {"src": "assets/images/mini-parallettes/parallettes-bar.png", "alt": "The parallettes' bar, CAD render: a white rod with key slots at both ends", "kind": "cad", "caption": "CAD render, the bar"}
+    ],
+    "type": "Fitness, 3D print",
+    "year": 2026,
+    "tool": "F360",
+    "featured": false,
+    "description": "Mini parallettes: two printed triangle legs that hold a bar.",
+    "writeup": ["The problem: parallettes are expensive and often too bulky to carry. The goal is to make them a little smaller with each version, until they are as small as they can be and still work."]
+  },
+  {
+    "id": "u-joint",
+    "name": "Universal Joint",
+    "image": "assets/images/u-joint/u-joint-render.png",
+    "thumb": "assets/images/u-joint/u-joint-render-small.png",
+    "alt": "Universal joint, CAD render: two black yokes joined by a red cross between them",
+    "images": [
+      {"src": "assets/images/u-joint/u-joint-render.png", "alt": "Universal joint, CAD render: two black yokes joined by a red cross between them", "kind": "cad", "caption": "CAD render"}
+    ],
+    "type": "Mechanism, CAD practice",
+    "year": 2026,
+    "tool": "F360",
+    "featured": false,
+    "description": "A universal joint, modelled from an online drawing as CAD practice.",
+    "writeup": ["CAD practice, modelled from an online drawing."]
+  },
+  {
+    "id": "handle-grip",
+    "name": "Handle Grip",
+    "image": "assets/images/handle-grip/handle-grip-render.png",
+    "thumb": "assets/images/handle-grip/handle-grip-render-small.png",
+    "alt": "Handle grip, CAD render: a black grip with a wave pattern between two blue metal end rings",
+    "images": [
+      {"src": "assets/images/handle-grip/handle-grip-render.png", "alt": "Handle grip, CAD render: a black grip with a wave pattern between two blue metal end rings", "kind": "cad", "caption": "CAD render"}
+    ],
+    "type": "Part, CAD practice",
+    "year": 2026,
+    "tool": "F360",
+    "featured": false,
+    "description": "A handle grip with a wave pattern between two end rings.",
+    "writeup": ["CAD practice, modelled from an online drawing."]
   }
 ]

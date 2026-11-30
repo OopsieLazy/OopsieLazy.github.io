@@ -119,6 +119,13 @@ html {
   /* Wide screens: at rest the ring sits further into the right-hand margin (owner, 2026-11-27),
      up to 6rem, and only where the window is wider than the page (0px on smaller screens) */
   --ring-rest: clamp(0px, (100vw - 72rem) / 3, 6rem);
+  /* ONE GLIDE (owner, 2026-11-29): the popup opening, the ring shrinking aside, the frame growing
+     and the turn to the picked sheet all share this length and curve, so they move as one.
+     Before, they took 350, 700, 350 and 900ms: the popup was done while the ring was still
+     shrinking behind it. projcript.js reads both for the turn and for when the spin restarts.
+     The curve starts gently and lands softly (an "ease-in-out") */
+  --glide-speed: 700ms;
+  --glide-ease: cubic-bezier(0.45, 0, 0.2, 1);
   /* Room between the frame lines and what's inside. projcript.js fits the ring to the
      width INSIDE this padding, so it's real breathing room on phones too. Fixed, not vw:
      the wide layout below starts at a 62rem CONTENT width, and wider padding at 1440px
@@ -135,7 +142,7 @@ html {
      With the full picture in it, it can be taller than the ring: projcript.js (fitSheet) then
      sets a min-height so the frame grows to hold it, and this eases the frame open and shut */
   min-height: 0;
-  transition: min-height var(--popup-speed, 350ms) var(--popup-ease, ease);
+  transition: min-height var(--glide-speed) var(--glide-ease);
 }
 
 /* The hidden attribute must win over display: flex above (otherwise the empty frame shows) */
@@ -352,8 +359,8 @@ html {
 }
 
 .sidebar-dwg-details {
-  --popup-speed: 350ms;
-  --popup-ease: cubic-bezier(0.22, 1, 0.36, 1);   /* ease-out: quick start, soft landing */
+  --popup-speed: var(--glide-speed);
+  --popup-ease: var(--glide-ease);
   /* Floats beside the ring, so it never pushes anything. When it's taller than the ring,
      projcript.js (fitSheet) gives the slideshow a min-height to hold it */
   position: absolute;
@@ -362,26 +369,33 @@ html {
   right: var(--popup-inset, 0px);
   top: var(--space-2);
   width: calc(var(--popup-w) - var(--popup-inset, 0px));
-  opacity: 0;
   visibility: hidden;
-  /* Starts a little to the LEFT and slides right into place. It used to start to the right, but
-     on wide screens the ring's column runs to the window's edge, so the hidden popup stuck out
-     past it: the page got wider than the window (sideways scroll) and the header's right side
-     no longer matched its left (owner, 2026-11-27) */
-  transform: translateX(calc(-1 * var(--space-5)));
-  /* Closing: slide and fade first, THEN hide (visibility waits for the animation) */
-  transition: transform var(--popup-speed) var(--popup-ease),
-              opacity var(--popup-speed) var(--popup-ease),
-              visibility 0s linear var(--popup-speed);
+  z-index: 1;                          /* in front of the ring if the two cross mid-glide */
+  /* It SLIDES OPEN like a drawer (owner, 2026-11-29): clip-path shows only part of the box.
+     inset(0 0 0 100%) cuts 100% off its left side, so nothing shows; opening animates the cut to
+     0, so the popup's left edge travels from its right side to its left while the ring glides
+     the same way, making room. Clipping never moves the box, so nothing sticks out past the
+     window's edge (sliding it in from the right once made the page scroll sideways, 2026-11-27) */
+  clip-path: inset(0 0 0 100%);
+  /* Closing: 600ms on a soft curve, while the ring waits 100ms before growing back
+     (--ring-close-delay, THE RING GLIDES). Tested frame by frame (owner, 2026-11-29):
+       700ms, no wait: the ring covered the drawer's last 20px ("cut off by carousel")
+       350ms, fast start: clear, but "too fast to look smooth"
+       600ms, no wait: the ring came within 3px
+       600ms + the ring's 100ms wait: at least 40px clear at 1280, 22px on phones, and the two
+         finish together (drawer at 600ms, ring at 800ms)
+     Then the popup hides (visibility waits for the drawer) */
+  --popup-close: 600ms;
+  --popup-close-ease: cubic-bezier(0.3, 0, 0.2, 1);
+  transition: clip-path var(--popup-close) var(--popup-close-ease),
+              visibility 0s linear var(--popup-close);
 }
 
 #slideshow.is-open .sidebar-dwg-details {
-  opacity: 1;
   visibility: visible;
-  transform: none;                                /* ...and slides into place */
-  /* Opening: visible right away (no delay), then slide and fade in */
-  transition: transform var(--popup-speed) var(--popup-ease),
-              opacity var(--popup-speed) var(--popup-ease),
+  clip-path: inset(0);                            /* ...and the drawer opens all the way */
+  /* Opening: visible right away (no delay), then the drawer slides open */
+  transition: clip-path var(--popup-speed) var(--popup-ease),
               visibility 0s;
 }
 
@@ -471,13 +485,15 @@ html {
    The short delay lets the popup start moving first, so the picture seems to come out of it */
   scale: 0.85;
   opacity: 0;
-  transition: scale var(--popup-speed) var(--popup-ease) 80ms,
-              opacity var(--popup-speed) var(--popup-ease) 80ms;
+  transition: scale var(--popup-close) var(--popup-ease),     /* closing: as fast as the drawer */
+              opacity var(--popup-close) var(--popup-ease);
 }
 
 #slideshow.is-open .popup-art img {
   scale: 1;
   opacity: 1;
+  transition: scale var(--popup-speed) var(--popup-ease),     /* opening: the full glide */
+              opacity var(--popup-speed) var(--popup-ease);
 }
 
 .popup-art:focus-visible {
@@ -508,16 +524,18 @@ html {
   /* Slower and smoother than the popup (owner: "as it gets small it clunks"): 700ms with a gentle
      start and end. will-change keeps the ring one ready-drawn layer for the whole glide, so the
      browser doesn't redraw it partway through the shrink (the redraw was the clunk) */
-  transition: transform var(--ring-speed) var(--ring-ease);
+  transition: transform var(--ring-speed) var(--ring-ease) var(--ring-close-delay, 0s);
   will-change: transform;
 }
 
 .entire-content {
-  --ring-speed: 700ms;
-  --ring-ease: cubic-bezier(0.45, 0, 0.2, 1);
+  --ring-speed: var(--glide-speed);    /* ONE GLIDE, #slideshow */
+  --ring-close-delay: 100ms;           /* closing: the drawer gets a head start (POPUP, closing) */
+  --ring-ease: var(--glide-ease);
 }
 
 #slideshow.is-open .entire-content {
+  transition-delay: 0s;                /* opening: the ring moves at once */
   transform:
     translate(calc(100cqi * (1 - var(--ring-shrink)) / 2 - var(--popup-w) - var(--ring-gap)),
               var(--ring-drop, 0px))

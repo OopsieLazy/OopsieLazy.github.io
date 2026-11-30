@@ -1,0 +1,19 @@
+{
+  "defaults": {
+    "runners": ["axe"],
+    "standard": "WCAG2AA",
+    "timeout": 60000,
+    "wait": 1500,
+    "levelCapWhenNeedsReview": "warning",
+    "chromeLaunchConfig": { "args": ["--no-sandbox"] }
+  },
+  "urls": [
+    "http://localhost:8000/index.html",
+    "http://localhost:8000/projects.html",
+    "http://localhost:8000/code.html",
+    "http://localhost:8000/art.html",
+    "http://localhost:8000/aboutme.html",
+    "http://localhost:8000/contact.html",
+    "http://localhost:8000/404.html"
+  ]
+}
