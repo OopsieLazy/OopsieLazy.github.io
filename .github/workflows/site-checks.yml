@@ -54,6 +54,11 @@ jobs:
           python3 -m http.server 8000 > /dev/null 2>&1 &
           for i in $(seq 1 20); do curl -s -o /dev/null http://localhost:8000/ && break; sleep 1; done
 
+      # axe sorts what it finds into "fails" and "needs review" (it can't measure the colours, e.g.
+      # text over a picture, the crop marks' layer or the 3D ring). pa11y counts "needs review" as
+      # an error unless levelCapWhenNeedsReview (in pa11yci.json) says "warning", so it fails only
+      # on real fails. The 24 needs-review items of 2026-11-30 were measured by hand: all 5.7:1 or
+      # better in both themes (PLAN.md D64). A new picture-over-text idea: check its contrast by eye
       - name: Accessibility (pa11y-ci)
         run: npx --yes pa11y-ci@5.0.0 --config .github/pa11yci.json
 

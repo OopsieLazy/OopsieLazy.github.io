@@ -4,6 +4,7 @@
     "standard": "WCAG2AA",
     "timeout": 60000,
     "wait": 1500,
+    "levelCapWhenNeedsReview": "warning",
     "chromeLaunchConfig": { "args": ["--no-sandbox"] }
   },
   "urls": [
