@@ -44,6 +44,15 @@
   margin-bottom: var(--space-8);
 }
 
+/* While artcript.js builds the walls, the empty first wall holds one screen of space, so the footer
+   doesn't show on the first screen and then jump away (a layout shift, 1.75). Only when JavaScript
+   runs: without it the walls stay empty. The same as Home's mosaic (homyles.css) */
+@media (scripting: enabled) {
+  #wall-journals:empty {
+    min-height: 100svh;
+  }
+}
+
 /* Small mono label, the same look as the other pages' section labels */
 .art-label {
   margin: var(--space-6) 0 var(--space-4);

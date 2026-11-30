@@ -160,6 +160,16 @@
   }
 }
 
+/* While the tiles are on their way, the empty mosaic holds one screen of space (1.75, 2026-11-30).
+   Otherwise the footer shows on the first screen and jumps away when the tiles arrive, and Lighthouse
+   counts that jump as a layout shift. (scripting: enabled) = only when JavaScript runs: without it the
+   mosaic stays empty, and the note under it should sit right there, not a screen lower */
+@media (scripting: enabled) {
+  .mosaic:empty {
+    min-height: 100svh;                /* svh: the phone screen's height with its address bar showing */
+  }
+}
+
 /* When the data can't load: a short note and a way on */
 .mosaic-note {
   color: var(--color-muted);

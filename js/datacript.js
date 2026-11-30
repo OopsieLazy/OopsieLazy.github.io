@@ -103,6 +103,22 @@ function makeImage(src, alt = "") {
     return image;
 }
 
+/* ---------- Smaller copies (1.75): srcset ----------
+   tools/art.py writes copies of each photo (harbour-2025-400.jpg, -600, -800…) and lists their widths in
+   art.json as "widths". srcset hands the browser the whole list, "file width-in-pixels" each, and `sizes`
+   says how wide the picture will be on the page. The browser multiplies that by the screen's sharpness
+   (2 on most phones and laptops, 3 on some phones) and downloads the FIRST copy wide enough. So it never
+   picks one smaller than the screen can show: no blur, just no wasted download. `src` stays the full
+   photo, for the rare browser without srcset */
+const copyOf = (src, width) => src.replace(/(\.\w+)$/, `-${width}$1`);   // same name rule as art.py copy_path
+
+function setSrcset(image, piece, sizes) {
+    const widths = Array.isArray(piece.widths) ? piece.widths.filter(Number.isInteger) : [];
+    if (!widths.length || !piece.w) return;                               // no copies yet: the full photo it is
+    image.srcset = [...widths.map((width) => `${copyOf(piece.src, width)} ${width}w`), `${piece.src} ${piece.w}w`].join(", ");
+    image.sizes = sizes;
+}
+
 /* ---------- Masonry (owner, 2026-11-22: "cleanly laid out chaotically", like brittanybravo.com; D49) ----------
    Shared by the Art walls (artcript.js) and Home's mosaic (homcript.js) since O4.
    Each tile spans as many tiny grid rows (--masonry-row in the page's CSS) as it is tall, so the grid
@@ -120,6 +136,17 @@ const masonry = new ResizeObserver((entries) => {
 });
 
 function enableMasonry(wall) {
-    wall.classList.add("is-masonry");      // CSS switches to the tiny rows only once spans are coming
-    [...wall.children].forEach((li) => masonry.observe(li));
+    wall.classList.add("is-masonry");      // CSS switches to the tiny rows (and each tile's gap below it)
+    // The first spans are set HERE, not left to the observer (1.75, 2026-11-30): its first report came one
+    // frame late, so the browser drew every tile stacked at the top, then jumped them into place. Lighthouse
+    // counted that jump as a 0.77 layout shift on Home (anything over 0.25 is "poor").
+    // All the reads first, then all the writes: reading a height after a write forces the browser to
+    // lay the page out again, once per tile; this way it lays it out once
+    const row = parseFloat(getComputedStyle(wall).getPropertyValue("--masonry-row")) || 4;
+    const tiles = [...wall.children];
+    const heights = tiles.map((li) => li.getBoundingClientRect().height);
+    tiles.forEach((li, i) => {
+        li.style.gridRowEnd = `span ${Math.ceil(heights[i] / row)}`;
+        masonry.observe(li);               // and from now on, re-measured whenever its size changes
+    });
 }

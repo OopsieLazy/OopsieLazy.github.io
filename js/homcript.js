@@ -19,11 +19,31 @@ const MAX_FEATURED = 3;   // the stack's CSS has a place for 3 cards (data-pos 0
 // The caption is INSIDE the link, so it's the link's name ("Bridge Guitar, CAD · 2025"). That's why the
 // image has alt="": a screen reader would otherwise read the name twice
 // big = the ids data/home.json lists under "big": those tiles span two columns (homyles.css, BIG TILES)
-function buildTile({ id, href, src, w, h, title, meta }, index, big) {
+// How wide a tile is on the page (homyles.css THE MOSAIC and BIG TILES), for srcset's `sizes`:
+// two columns under 40rem (640px), three up to the mosaic's 1200px, then a fixed ~400px.
+// Rounded UP on purpose: a slightly too-big guess costs a few KB, a too-small one would blur
+const TILE_SIZES = "(max-width: 639px) 50vw, (max-width: 1199px) 34vw, 400px";
+const BIG_TILE_SIZES = "(max-width: 639px) 50vw, (max-width: 895px) 34vw, (max-width: 1199px) 67vw, 800px";
+
+function buildTile(tile, index, big) {
+    const { id, href, src, w, h, thumb, title, meta } = tile;
     const image = makeImage(src);
     image.decoding = "async";
     if (index >= EAGER_TILES) image.loading = "lazy";
+    // The first row is what a visitor sees first: fetch it before everything else (1.75; Lighthouse's
+    // "largest contentful paint" was one of these tiles, waiting behind the other pictures)
+    else image.fetchPriority = "high";
     if (w && h) { image.width = w; image.height = h; }   // reserves the shape before it loads: no jumping
+    const sizes = big.has(id) ? BIG_TILE_SIZES : TILE_SIZES;
+    if (thumb) {
+        // A CAD render: its 512px carousel copy (render.py) is enough for a tile on an ordinary screen;
+        // a sharp one takes the full render. 1600w is render.py's largest size (a smaller render just
+        // means the browser was told a little too much, and it's the biggest there is anyway)
+        image.srcset = `${thumb} 512w, ${src} 1600w`;
+        image.sizes = sizes;
+    } else {
+        setSrcset(image, tile, sizes);                     // a photo: its copies from art.py (datacript.js)
+    }
     const link = make("a", "tile", image,
         make("span", "tile-cap", make("span", "tile-title", title), " ", make("span", "tile-meta", meta)));
     link.href = href;
@@ -35,6 +55,8 @@ const fromProject = (project) => ({
     id: project.id,                        // the name home.json uses for it
     href: projectHref(project),            // its entry on the CAD page
     src: project.image,
+    thumb: project.thumb,
+    w: 1, h: 1,                            // every render is square (tools/render.py): the shape is all the page needs
     title: project.name,
     meta: joinMeta(["CAD", project.year])
 });
@@ -44,7 +66,7 @@ const fromProject = (project) => ({
 const fromPhoto = (photo) => /^assets\/images\/[\w./-]+$/.test(photo.src || "") && {
     id: photo.id,
     href: `art.html#piece-${encodeURIComponent(photo.id)}`,   // the photo on the Art page
-    src: photo.src, w: photo.w, h: photo.h,
+    src: photo.src, w: photo.w, h: photo.h, widths: photo.widths,
     title: photo.title || "Untitled",
     meta: joinMeta([photo.kind === "journal" ? "Art" : "Photography", photo.year])
 };
@@ -288,7 +310,8 @@ async function initHome() {
     if (tiles.length === 0) {
         const link = make("a", "", "Open the CAD portfolio");
         link.href = "projects.html";
-        grid.after(make("p", "mosaic-note", "The work couldn't load. ", link));
+        // replaceWith: the empty list goes, so the screen of space it held (homyles.css) goes with it
+        grid.replaceWith(make("p", "mosaic-note", "The work couldn't load. ", link));
         return;
     }
     grid.replaceChildren(...tiles.map((tile, index) => buildTile(tile, index, big)));

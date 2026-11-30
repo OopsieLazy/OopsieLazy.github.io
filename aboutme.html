@@ -134,7 +134,10 @@
                     <!-- STAND-IN (owner, 2026-11-27): the 2019 snowboard photo, cut to 4:3 around the helmet so both the
                          phone frame (4:3) and the wide desktop band (21:9) keep the head and shoulders. Swap in a
                          workshop photo when there is one -->
-                    <img class="story-hero" src="assets/images/about/snowboard-2019.jpg" alt="Zach in a black snowboard helmet and mirrored goggles, standing among snow-covered spruce branches" width="2000" height="1500">
+                    <!-- srcset (1.75): the smaller copies tools/art.py --clean writes, and it prints this line for
+                         you to paste. sizes = how wide the photo is on the page; the browser picks the first copy
+                         wide enough for the screen, so it never shows a blurrier one (README, About photos) -->
+                    <img class="story-hero" src="assets/images/about/snowboard-2019.jpg" srcset="assets/images/about/snowboard-2019-400.jpg 400w, assets/images/about/snowboard-2019-600.jpg 600w, assets/images/about/snowboard-2019-800.jpg 800w, assets/images/about/snowboard-2019-1200.jpg 1200w, assets/images/about/snowboard-2019-1600.jpg 1600w, assets/images/about/snowboard-2019.jpg 2000w" sizes="(max-width: 1159px) 91vw, 1056px" alt="Zach in a black snowboard helmet and mirrored goggles, standing among snow-covered spruce branches" width="2000" height="1500">
 
                     <!-- CONTENT: the lead, in your words (owner's draft, 2026-11-28, polished as A, with B's last line: owner's pick).
                          Two other versions to test: copy one over the paragraph below.
@@ -166,19 +169,19 @@
                          (strips GPS, prints width/height), then change src, alt, width and height here -->
                     <div class="story-row">
                         <figure>
-                            <img src="assets/images/about/gnctr-toboggan-2023.jpg" alt="Six teammates in helmets carry the toboggan's red-netted steel frame across packed snow." width="1170" height="1175" loading="lazy">
+                            <img src="assets/images/about/gnctr-toboggan-2023.jpg" srcset="assets/images/about/gnctr-toboggan-2023-400.jpg 400w, assets/images/about/gnctr-toboggan-2023-600.jpg 600w, assets/images/about/gnctr-toboggan-2023-800.jpg 800w, assets/images/about/gnctr-toboggan-2023.jpg 1170w" sizes="(max-width: 767px) 45vw, 341px" alt="Six teammates in helmets carry the toboggan's red-netted steel frame across packed snow." width="1170" height="1175" loading="lazy">
                             <figcaption>Carrying the toboggan, GNCTR 2023</figcaption>
                         </figure>
                         <figure>
-                            <img src="assets/images/about/gnctr-runners-2023.jpg" alt="Two concrete toboggan runners with blue tops on a workbench, a welded aluminium mount on each, the team's trophies behind them." width="2000" height="1500" loading="lazy">
+                            <img src="assets/images/about/gnctr-runners-2023.jpg" srcset="assets/images/about/gnctr-runners-2023-400.jpg 400w, assets/images/about/gnctr-runners-2023-600.jpg 600w, assets/images/about/gnctr-runners-2023-800.jpg 800w, assets/images/about/gnctr-runners-2023-1200.jpg 1200w, assets/images/about/gnctr-runners-2023-1600.jpg 1600w, assets/images/about/gnctr-runners-2023.jpg 2000w" sizes="(max-width: 767px) 60vw, 460px" alt="Two concrete toboggan runners with blue tops on a workbench, a welded aluminium mount on each, the team's trophies behind them." width="2000" height="1500" loading="lazy">
                             <figcaption>Concrete runners and steering mounts, 2023</figcaption>
                         </figure>
                         <figure>
-                            <img src="assets/images/about/makerspace-2020.jpg" alt="Zach on a step stool checking a small yellow print at a wall of 3D printers, snow outside the window." width="2000" height="2000" loading="lazy">
+                            <img src="assets/images/about/makerspace-2020.jpg" srcset="assets/images/about/makerspace-2020-400.jpg 400w, assets/images/about/makerspace-2020-600.jpg 600w, assets/images/about/makerspace-2020-800.jpg 800w, assets/images/about/makerspace-2020-1200.jpg 1200w, assets/images/about/makerspace-2020-1600.jpg 1600w, assets/images/about/makerspace-2020.jpg 2000w" sizes="(max-width: 767px) 45vw, 341px" alt="Zach on a step stool checking a small yellow print at a wall of 3D printers, snow outside the window." width="2000" height="2000" loading="lazy">
                             <figcaption>In the makerspace, 2020</figcaption>
                         </figure>
                         <figure>
-                            <img src="assets/images/about/gnctr-sign-2023.jpg" alt="The uOttawa GNCTR team sign, a black toboggan logo over a blue sky with the sponsors below, hung in a workshop among pipes and cables." width="1933" height="1895" loading="lazy">
+                            <img src="assets/images/about/gnctr-sign-2023.jpg" srcset="assets/images/about/gnctr-sign-2023-400.jpg 400w, assets/images/about/gnctr-sign-2023-600.jpg 600w, assets/images/about/gnctr-sign-2023-800.jpg 800w, assets/images/about/gnctr-sign-2023-1200.jpg 1200w, assets/images/about/gnctr-sign-2023-1600.jpg 1600w, assets/images/about/gnctr-sign-2023.jpg 1933w" sizes="(max-width: 767px) 45vw, 341px" alt="The uOttawa GNCTR team sign, a black toboggan logo over a blue sky with the sponsors below, hung in a workshop among pipes and cables." width="1933" height="1895" loading="lazy">
                             <figcaption>The team's sign in the shop, 2023</figcaption>
                         </figure>
                         <!-- The tall one (owner, 2026-11-28: "keep full height"): it spans both rows on the right, so the
@@ -186,7 +189,7 @@
                              lets the photo fill whatever height the two rows get, instead of setting that height -->
                         <figure class="story-tall">
                             <div class="story-tall-frame">
-                                <img src="assets/images/about/in-the-toboggan-2023.jpg" alt="Zach lying back in the toboggan's padded steel frame, hands behind his head, in patched coveralls, red safety netting on both sides." width="1500" height="2000" loading="lazy">
+                                <img src="assets/images/about/in-the-toboggan-2023.jpg" srcset="assets/images/about/in-the-toboggan-2023-400.jpg 400w, assets/images/about/in-the-toboggan-2023-600.jpg 600w, assets/images/about/in-the-toboggan-2023-800.jpg 800w, assets/images/about/in-the-toboggan-2023-1200.jpg 1200w, assets/images/about/in-the-toboggan-2023.jpg 1500w" sizes="(max-width: 767px) 83vw, (max-width: 1279px) 48vw, 550px" alt="Zach lying back in the toboggan's padded steel frame, hands behind his head, in patched coveralls, red safety netting on both sides." width="1500" height="2000" loading="lazy">
                             </div>
                             <figcaption>In the toboggan, GNCTR 2023</figcaption>
                         </figure>
@@ -270,7 +273,7 @@
                             <!-- CONTENT: your portrait (owner's photo, 2019, on the slopes; cropped square around you and
                              cleaned with tools/art.py --clean). alt="" because the card (role="img") has one description -->
                             <span class="card-art">
-                                <img src="assets/images/about/portrait-2019.jpg" alt="" width="1200" height="1200">
+                                <img src="assets/images/about/portrait-2019.jpg" srcset="assets/images/about/portrait-2019-400.jpg 400w, assets/images/about/portrait-2019-600.jpg 600w, assets/images/about/portrait-2019-800.jpg 800w, assets/images/about/portrait-2019.jpg 1200w" sizes="(max-width: 479px) 90vw, 400px" alt="" width="1200" height="1200">
                                 <span class="card-stats">
                                     <span class="card-stat"><span class="card-icon">◆</span><b><span data-since="2019">7</span>y</b><small>F360</small></span>
                                     <span class="card-stat"><span class="card-icon">◆</span><b><span data-since="2020">6</span>y</b><small>SW</small></span>
