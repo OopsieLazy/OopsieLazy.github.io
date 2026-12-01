@@ -4,11 +4,11 @@
 
 **Live as staging:** https://nottco.ca (`noindex` until the launch bar below is met).
 
-## Now (branch `perf/image-sizes`, roadmap 1.75, D66)
-- [ ] Look at the comparison sheet (original, copy, standard copy of 3 photos); keep quality 90 or say "85".
-- [ ] Look it over at http://localhost:8000: Home, Art and About on a phone and a laptop; the pictures should look the same as before, and the page shouldn't jump while it loads.
-- [ ] Read the 54 journal pieces' titles and alt text in `data/art.json` (search `journal-`): fix any title that isn't yours, add the years left blank (dates I couldn't read).
-- [ ] Commit (4 commits), push, open the PR (commands in Claude's hand-off); merge when both checks are green.
+## Now (branch `chore/launch`, L3: going live)
+- [ ] Read Home's new description (`index.html`, `<meta name="description">`): it replaced the "print-in-place hinges" claim.
+- [ ] Commit, push, open the PR; merge when both checks are green. Merging IS the launch: search engines may list the site from then on.
+- [ ] After the merge: the GitHub settings (secret scanning, push protection, wiki off, auto-delete head branches), then send the link.
+- [ ] Optional: Google Search Console, add nottco.ca and submit `https://nottco.ca/sitemap.xml`.
 
 ## Owner: ingredients (✱ blocks launch: send these and Claude fits them in)
 - [ ] ✱ CAD: the true parts, print hours and difficulty per project, only the ones you know. Claude recommends launching without: each appears by itself once it's in `projects.json`.
@@ -21,16 +21,15 @@
 - [ ] Art: the years of the three sketchbook pages, where Green Flames was shot, whether the Iron Giant fan drawing stays, the draft titles of the 10 new photos.
 
 ## Owner: decisions and checks
+- [ ] Read the 54 journal pieces' titles and alt text in `data/art.json` (search `journal-`); add the 11 years left blank.
 - [ ] Launch without the ✱ stats and three renders? Yes or no.
 - [ ] D65: a page per CAD project after launch? Yes or no.
 - [ ] Optional: the Day Night Auto words get a 24px touch area (Lighthouse's last accessibility point). Yes or no.
 - [ ] "All the Boxes" carries its line "couldn't amount to you": fine to publish?
 - [ ] Home cards: keep difficulty (stars) once you have the numbers, or leave it off?
 - [ ] Résumé: add GitHub to the PDF (README "Replace the résumé").
-- [ ] Delete the old branch on GitHub: `git push origin --delete feat/launch-prep`, then `git fetch --prune`.
 
 ## Next for Claude (in PLAN order)
-- [ ] 1.8 L3 prep on `chore/launch`: `robots.txt`, `sitemap.xml`, remove `noindex`, SEO assertion to error.
 - [ ] Fit in the owner's CAD facts, renders, photos and MakerWorld addresses as they arrive.
 - [ ] After L3: hero previews (six 16:9 crops waiting in `assets-src/heroes/`), lettered options per page before any layout change.
 - [ ] Later (performance only warns): Home's first picture waits for three JSON files; the CAD hero grows when the ring is built (CLS 0.14); Art's jump list shift.
@@ -41,9 +40,9 @@
 - [x] No made-up project facts (placeholders removed in #53).
 - [x] L1b and L2 built; validator 0 errors.
 - [x] Lighthouse accessibility passes: 96 to 100 on every page (CI since #53, rechecked 2026-11-30). Real-phone test passed 2026-11-29.
-- [ ] Image sizes (1.75): this branch.
-- [ ] L3: remove `noindex` (its own PR), then secret scanning, push protection, wiki off, auto-delete head branches.
+- [x] Image sizes (1.75): #54.
+- [ ] L3: `noindex` removed, `robots.txt` and `sitemap.xml` on `chore/launch` (merge it), then secret scanning, push protection, wiki off, auto-delete head branches.
 
 ## Git
-- On `perf/image-sizes`, cut from `main` after #53; `main` matches `origin/main` (0 ahead, 0 behind).
-- Uncommitted: 18 changed files, 206 new (photo copies, 7 gallery `-small` copies, 54 journal pieces with their copies, 72 MB). Next: the commands in Claude's hand-off.
+- On `chore/launch`, cut from `main` after #54 (pulled, matches `origin/main`; no stale branches local or on GitHub).
+- Uncommitted: the launch changes. Next: the commands in Claude's hand-off.

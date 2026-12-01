@@ -50,6 +50,7 @@ Facts only you know. Write them here so you never have to dig for them.
 - **Renew the domain** (or check auto-renew worked). If it lapses, the site goes dark and someone else can buy the name.
 - **Update the pinned check tools** (below, "Updating the check tools").
 - Look at GitHub, Settings, Pages: the custom domain still says `nottco.ca` and "Enforce HTTPS" is ticked.
+- Search `site:nottco.ca` on Google: every page should be listed (not `404.html` or `tools/`).
 
 ## Repairs: symptom, cause, fix
 
@@ -68,6 +69,7 @@ Start with the browser's console: press **F12**, then the **Console** tab, and r
 | The Code page room is blank, the table shows instead | The workshop pictures didn't load | Check `assets/images/workshop/` is complete. After running `tools/workshop.py`, `ART_VERSION` in `js/workcript.js` and the four preload links in `code.html` need the new date |
 | Theme stuck on Day or Night | The visitor picked it; the site remembers per browser | Click "Auto". (Art's photo order and the Code page's motion are remembered the same way; "Reset" on Art clears its order) |
 | A render looks off-centre, cut off or blurry | It wasn't run through `tools/render.py`, or it was captured too small | Re-export at 1600 x 1600, run `python tools/render.py <file>`. A `WARNING` line says what to redo in Fusion |
+| A page doesn't show up in Google | It's new (search engines take days to weeks), it's missing from `sitemap.xml`, or it still has `noindex` in its `<head>` | `python tools/check-data.py` checks the sitemap. Search the page's `<head>` for `noindex`. Optional: Google Search Console (free) shows what Google has found and lets you ask it to look again |
 | A photo shows where it was taken (GPS) | It skipped the metadata strip | `python tools/art.py --clean <folder>`, commit the cleaned file. The old version stays in git history: for a home address, ask GitHub support to purge it |
 
 ## When a check on a PR turns red
