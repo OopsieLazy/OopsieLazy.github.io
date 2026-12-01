@@ -12,8 +12,6 @@
         <!-- CONTENT: the tab title and the text search engines and link previews show -->
         <title>Zach Nott Code Portfolio</title>
         <meta name="description" content="Code by Zach Nott: small tools for the workshop and everyday use, shown as a pixel-art workshop where every object holds a shelf of projects.">
-        <!-- Staging (L1, D47): search engines skip the site until launch. Removing this line IS the launch (L3) -->
-        <meta name="robots" content="noindex">
         <!-- Link previews (L1b): what a shared link shows in a chat or a post. Every address here is FULL
              (https://...): those sites fetch it from their own servers, so a relative path means nothing to them.
              canonical names the one true address of this page. share-card.png is 1200 x 630, the size link
@@ -36,7 +34,7 @@
              downloaded; a new ?v makes the address new, so it fetches the new file instead of
              mixing a new page with old styles or scripts. Change a file: bump its ?v on every page -->
         <link rel="stylesheet" href="css/styles.css?v=20261129">
-        <link rel="stylesheet" href="css/codyles.css?v=20261128">
+        <link rel="stylesheet" href="css/codyles.css?v=20261130">
         <!-- The workshop waits for its art before it shows: start downloading it now, alongside the
              scripts, instead of after them. crossorigin on the JSON matches how fetch() asks for it -->
         <link rel="preload" href="assets/images/workshop/sprites.json?v=20261126" as="fetch" crossorigin>
