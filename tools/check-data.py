@@ -10,6 +10,8 @@ any HTML error the validator could catch. This finds four common slips:
   4. An id in data/home.json's lists that no project or photo has (Home skips it quietly).
   5. A smaller copy listed in a photo's "widths" that isn't there (tools/art.py makes them: run it,
      then commit the copies with the photo). The page would offer the browser a missing file.
+  6. sitemap.xml out of step with the pages: a page missing from it (a new page nobody added), or a
+     listed page that doesn't exist or is marked noindex. Search engines read sitemap.xml to find the pages.
 
 Run it by hand from the repo root (no installs, plain Python 3):
     python tools/check-data.py
@@ -17,6 +19,7 @@ It prints "Data OK" or one line per problem, and exits with 1 on a problem so th
 check (.github/workflows/site-checks.yml) turns red.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -98,6 +101,20 @@ def main():
             for entry_id in home.get(key) or []:
                 if entry_id not in known:
                     problems.append(f"data/home.json: \"{entry_id}\" in \"{key}\" isn't a project or photo id")
+
+    # 6. sitemap.xml lists exactly the pages search engines should see (L3): every page at the top
+    #    level except those marked noindex (404.html), and nothing that isn't a page
+    sitemap = ROOT / "sitemap.xml"
+    if sitemap.exists():
+        listed = set()
+        for loc in re.findall(r"<loc>https://nottco\.ca/([^<]*)</loc>", sitemap.read_text(encoding="utf-8")):
+            listed.add(loc or "index.html")                    # the address "/" is index.html
+        pages = {p.name for p in ROOT.glob("*.html") if p.stat().st_size
+                 and 'name="robots" content="noindex"' not in p.read_text(encoding="utf-8")}
+        for name in sorted(pages - listed):
+            problems.append(f"sitemap.xml: {name} is missing (add a <url> for it)")
+        for name in sorted(listed - pages):
+            problems.append(f"sitemap.xml: {name} is listed but isn't a page (or it's marked noindex)")
 
     for problem in problems:
         print(problem)

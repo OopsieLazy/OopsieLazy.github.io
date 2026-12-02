@@ -63,9 +63,9 @@ jobs:
         run: npx --yes pa11y-ci@5.0.0 --config .github/pa11yci.json
 
       # The minimum scores live in .github/lighthouserc.json (JSON can't hold comments, so here):
-      #   accessibility 95 and best practices 90 FAIL the check: they only move when the code does.
-      #   performance 80 and SEO 90 only WARN: GitHub's machines vary in speed from run to run,
-      #   and SEO loses points for noindex until launch. After L3, make SEO "error" too
+      #   accessibility 95, best practices 90 and SEO 90 FAIL the check: they only move when the code does
+      #   (SEO is a fail since launch, L3: it no longer loses points for noindex).
+      #   performance 80 only WARNS: GitHub's machines vary in speed from run to run
       - name: Lighthouse scores (Lighthouse CI)
         run: npx --yes @lhci/cli@0.16.1 autorun --config=.github/lighthouserc.json
 

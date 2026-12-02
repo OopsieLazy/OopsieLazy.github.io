@@ -294,19 +294,6 @@
     "widths": [400, 600, 800]
   },
   {
-    "id": "out-on-the-bike",
-    "kind": "photo",
-    "src": "assets/images/art/out-on-the-bike.jpg",
-    "w": 848,
-    "h": 1131,
-    "title": "Out on the Bike",
-    "detail": "dual-sport motorcycle",
-    "year": null,
-    "alt": "Zach, face hidden by a cap and hood, sitting on a white and blue dual-sport motorcycle on a gravel drive, trees and a shed behind.",
-    "area": "Machines",
-    "widths": [400, 600, 800]
-  },
-  {
     "id": "journal-moon-mistakes-2025",
     "kind": "journal",
     "src": "assets/images/art/journal-moon-mistakes-2025.jpg",

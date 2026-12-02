@@ -30,6 +30,10 @@
 
   /* The full-screen frame (O8 v2) */
   --frame-shade: rgb(0 0 0 / 0.6);     /* the shadow behind the header, so its light text reads */
+  /* Behind small text set on the room (Motion On Off, the art credit). 0.6 let a pale patch of the
+     room show through: on phones the muted words fell to 3.5:1 (audit 2026-11-30). At 0.8 the
+     muted colour keeps 4.5:1 even over pure white, whatever part of the room is behind it */
+  --text-shade: rgb(0 0 0 / 0.8);
   --room-dim: rgb(0 0 0 / 0.45);       /* the room behind an open scroll */
 
   /* The parchment scroll: the open shelf. Its colours are the PAPER's, the same in both themes */
@@ -357,7 +361,7 @@
 .workshop-pause {
   min-height: var(--space-6);          /* 32px: a comfortable target */
   padding: 0 var(--space-3);
-  background: var(--frame-shade);
+  background: var(--text-shade);
 }
 
 .workshop-pause .motion-label,
@@ -446,7 +450,7 @@
   max-width: min(36rem, calc(100% - 2 * var(--space-4)));
   margin: 0;
   padding: var(--space-1) var(--space-2);
-  background: var(--frame-shade);      /* a dark backing, so it reads on pale stone */
+  background: var(--text-shade);       /* a dark backing, so it reads on pale stone */
   color: var(--workshop-muted);
   font-size: var(--step--2);
   line-height: 1.4;

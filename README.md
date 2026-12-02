@@ -26,6 +26,7 @@ Looking after the site (routine care, fixing something that broke, undoing a mis
 | Add a code project | [Add a code project](#add-a-code-project) |
 | Add photos or sketchbook pages | [Add art](#add-art) |
 | Change any words on a page, a menu link or a page's description | [Change page text](#change-page-text) |
+| Add a whole new page | [Change page text](#change-page-text), last point |
 | Swap the About photos | [Add About photos](#add-about-photos) |
 | Reorder Home | [Home order](#home-order) |
 | Replace the résumé | [Replace the résumé](#replace-the-résumé) |
@@ -177,6 +178,7 @@ Or open the page, press Ctrl+P and choose "Save as PDF": the print stylesheet gi
 - **The header and menu are copied into every page** (no includes on a plain site): a menu change is made in all six pages and in `404.html`. Search for `site-nav` to find it.
 - **A page's title or description:** change the `<title>` and `<meta name="description">` in its `<head>`, and the `og:title` / `og:description` lines just below to match (link previews read those). Keep descriptions near 150 characters.
 - **Contact page:** any change means rebuilding the two contact sheet files (see Contact sheet files).
+- **A whole new page:** copy an existing page (it brings the CSP, header, footer and link-preview tags), change its `<title>`, description, canonical and `og:` addresses, add it to the menu in every page, and add a `<url>` line for it to `sitemap.xml` so search engines find it. `python tools/check-data.py` says if the sitemap and the pages disagree. A page that shouldn't be in search results gets `<meta name="robots" content="noindex">` and stays out of the sitemap.
 
 ## Add a code project
 

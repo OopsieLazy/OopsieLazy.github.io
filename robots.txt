@@ -1,0 +1,8 @@
+# robots.txt (L3): what search engines may read. Everything, here: the site is public.
+# The helper page in tools/ and 404.html carry their own <meta name="robots" content="noindex">,
+# which keeps them out of search results (a Disallow line here would stop crawlers from ever
+# reading that tag). The Sitemap line points at the list of pages (sitemap.xml).
+User-agent: *
+Allow: /
+
+Sitemap: https://nottco.ca/sitemap.xml

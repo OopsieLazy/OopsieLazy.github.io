@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- sitemap.xml (L3): every page search engines should list, by its canonical address (the same
+     https://nottco.ca/... as the page's <link rel="canonical">). No <lastmod> dates on purpose: they go
+     stale the moment a page is edited by hand, and crawlers find changes without them.
+     A new page: add a <url> block here (README, "Add a page"); tools/check-data.py fails a PR when a
+     page is missing from this list or a listed page doesn't exist. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://nottco.ca/</loc></url>
+  <url><loc>https://nottco.ca/projects.html</loc></url>
+  <url><loc>https://nottco.ca/code.html</loc></url>
+  <url><loc>https://nottco.ca/art.html</loc></url>
+  <url><loc>https://nottco.ca/aboutme.html</loc></url>
+  <url><loc>https://nottco.ca/contact.html</loc></url>
+</urlset>
