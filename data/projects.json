@@ -127,7 +127,8 @@
     "thumb": "assets/images/lego-brick/lego-brick-render-small.png",
     "alt": "2 by 4 building brick, CAD render: a red brick with eight studs",
     "images": [
-      {"src": "assets/images/lego-brick/lego-brick-render.png", "thumb": "assets/images/lego-brick/lego-brick-render-small.png", "alt": "2 by 4 building brick, CAD render: a red brick with eight studs", "kind": "cad", "caption": "CAD render"}
+      {"src": "assets/images/lego-brick/lego-brick-render.png", "thumb": "assets/images/lego-brick/lego-brick-render-small.png", "alt": "2 by 4 building brick, CAD render: a red brick with eight studs", "kind": "cad", "caption": "CAD render"},
+      {"src": "assets/images/lego-brick/lego-brick-angle.png", "thumb": "assets/images/lego-brick/lego-brick-angle-small.png", "alt": "LEGO brick, CAD render from a higher angle: a red 2 by 4 brick with eight studs", "kind": "cad", "caption": "CAD render, higher angle"}
     ],
     "type": "Part, 3D print",
     "year": 2026,
@@ -185,5 +186,22 @@
     "featured": false,
     "description": "A handle grip with a wave pattern between two end rings.",
     "writeup": ["CAD practice, modelled from an online drawing."]
+  },
+  {
+    "id": "spiral-paper-holder",
+    "name": "Spiral Paper Holder",
+    "image": "assets/images/spiral-paper-holder/spiral-paper-holder.png",
+    "thumb": "assets/images/spiral-paper-holder/spiral-paper-holder-small.png",
+    "alt": "Spiral paper holder, CAD render: a yellow spiral with four coils and two straight legs, on a grey background",
+    "images": [
+      {"src": "assets/images/spiral-paper-holder/spiral-paper-holder-side.png", "thumb": "assets/images/spiral-paper-holder/spiral-paper-holder-side-small.png", "alt": "Spiral paper holder, CAD render from the side: the four yellow coils with the two legs at the front", "kind": "cad", "caption": "CAD render, side view"},
+      {"src": "assets/images/spiral-paper-holder/spiral-paper-holder-close.png", "thumb": "assets/images/spiral-paper-holder/spiral-paper-holder-close-small.png", "alt": "Spiral paper holder, CAD render close up: the yellow coil seen end on, with one leg at the left", "kind": "cad", "caption": "CAD render, close up"},
+      {"src": "assets/images/spiral-paper-holder/spiral-paper-holder.png", "thumb": "assets/images/spiral-paper-holder/spiral-paper-holder-small.png", "alt": "Spiral paper holder, CAD render: a yellow spiral with four coils and two straight legs, on a grey background", "kind": "cad", "caption": "CAD render"}
+    ],
+    "type": "Desk accessory, 3D print",
+    "year": 2026,
+    "tool": "F360",
+    "featured": false,
+    "description": "A spiral paper holder, modelled in Fusion 360."
   }
 ]
